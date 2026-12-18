@@ -1,0 +1,19 @@
+{
+  "name": "chama-3d-command-center",
+  "version": "2.0.0",
+  "description": "Baraka Umoja Chama 3D Command Center — Lookups, M-Pesa Daraja, eSMS DLR, Supabase & Live Callbacks",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
