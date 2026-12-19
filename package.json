@@ -1,7 +1,7 @@
 {
-  "name": "chama-3d-command-center",
+  "name": "ELATIA-L2-command-center",
   "version": "2.0.0",
-  "description": "Baraka Umoja Chama 3D Command Center — Lookups, M-Pesa Daraja, eSMS DLR, Supabase & Live Callbacks",
+  "description": "Elatia L2 Chama 3D Command Center — Lookups, M-Pesa Daraja, eSMS DLR, Supabase & Live Callbacks",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
