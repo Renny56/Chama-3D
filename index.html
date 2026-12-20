@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Chama 3D Command" />
-  <title>Chama 3D Command Center — Lookups, Integrations & Live Callbacks</title>
+  <title>Chama 3D Command Center — Lookups, Integrations &amp; Live Callbacks</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -69,7 +70,7 @@
 
 <body class="bg-obsidian text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
 
-  <!-- FULL-SCREEN LANDING GATE (NO BACKGROUND APP BLEED) -->
+  <!-- FULL-SCREEN LANDING GATE -->
   <div id="landingGate" class="fixed inset-0 z-[80] hidden bg-obsidian overflow-hidden">
     <img src="Massai%20tribe.jpeg" onerror="this.src='Massai%20tribe%20(1).jpeg'"
       alt="Chama Landing Background" class="w-full h-full object-cover object-center scale-105" />
@@ -81,7 +82,7 @@
           <img src="Massai%20tribe%20(1).jpeg" onerror="this.src='Massai%20tribe.jpeg'" alt="Chama Logo"
             class="w-12 h-12 rounded-2xl object-cover object-top border border-cyan-400/50 shadow-xl" />
           <div>
-            <p class="text-sm font-extrabold text-white tracking-tight">ELATIA L2 OS</p>
+            <p class="text-sm font-extrabold text-white tracking-tight">Chama 3D OS</p>
             <p class="text-[11px] text-cyan-300 font-mono">Realistic Live Portal</p>
           </div>
         </div>
@@ -101,6 +102,9 @@
         </h1>
         <p class="text-sm text-slate-300">
           Click <strong>Sign In</strong> to open the side authentication drawer for Admin or Member/Staff access.
+        </p>
+        <p class="text-[11px] text-slate-400 font-mono pt-1">
+          Developed by <span class="text-cyan-300 font-semibold">Renny</span> • Chama 3D OS
         </p>
       </div>
     </div>
@@ -142,7 +146,7 @@
             <img src="Massai%20tribe%20(1).jpeg" onerror="this.src='Massai%20tribe.jpeg'" alt="Chama Logo" class="w-full h-full object-cover object-top" />
           </div>
           <div class="min-w-0">
-            <h1 class="text-sm font-extrabold text-white truncate">ELATIA CHAMA L2 OS</h1>
+            <h1 class="text-sm font-extrabold text-white truncate">Chama 3D OS</h1>
             <p class="text-[11px] text-cyan-300/80 font-mono truncate">Baraka Umoja • v2.1</p>
           </div>
         </div>
@@ -190,6 +194,7 @@
         <button id="resetDemoBtnDrawer" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-rose-300 bg-white/5 border border-slate-700/60"><i class="fa-solid fa-rotate-left text-[10px] mr-1"></i>Clear Ledger</button>
         <button type="button" onclick="handleSessionToggle()" class="py-1.5 px-2.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white bg-white/5 border border-slate-700/60" title="Sign Out"><i class="fa-solid fa-right-from-bracket text-[10px]"></i></button>
       </div>
+      <p class="text-[10px] text-slate-500 text-center font-mono">Developed by Renny</p>
     </div>
   </aside>
 
@@ -295,8 +300,6 @@
 
     const nowStamp = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
     const todayISO = () => new Date().toISOString().slice(0, 10);
-    const randHex = (len = 8) => Array.from({ length: len }, () => 'ABCDEF0123456789'[Math.floor(Math.random() * 16)]).join('');
-    const genMpesaRef = (prefix = 'QKL') => prefix + Array.from({ length: 7 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'[Math.floor(Math.random() * 34)]).join('');
     const to254 = (p) => {
       const d = String(p || '').replace(/\D/g, '');
       if (d.startsWith('254')) return d;
@@ -324,7 +327,7 @@
           adminPin: 'admin123',
           equityPaybill: '247247',
           equityAccount: '012018493021',
-          equityAccountName: 'ELATIA ELORKIU',
+          equityAccountName: 'Baraka Umoja Chama',
           esmsSenderId: 'BARAKA_CHAMA',
         },
         permissions: {
@@ -355,7 +358,6 @@
       try { return JSON.parse(localStorage.getItem(SUPABASE_CFG_KEY)) || { url: '', anonKey: '', tableName: 'chama_snapshots', rowId: 'baraka_umoja_main' }; }
       catch (_) { return { url: '', anonKey: '', tableName: 'chama_snapshots', rowId: 'baraka_umoja_main' }; }
     }
-    const saveSupabaseConfig = (cfg) => localStorage.setItem(SUPABASE_CFG_KEY, JSON.stringify(cfg));
 
     function loadCloudCache() {
       const seed = getSeedCloudData();
@@ -384,10 +386,8 @@
     const MEMBER_ALLOWED_TABS = new Set(['command3d', 'lookup', 'rotation', 'functions', 'assets', 'meetings', 'esms']);
 
     const uiState = {
-      activeTab: 'command3d', selectedRound: cloudData.cycle.currentRound || 1, selectedFunctionId: null,
-      assetCategoryFilter: 'All', assetSearch: '', lookupQuery: '', lookupFilter: 'All', paletteFilter: 'All',
-      callbackFilter: 'All', callbackSearch: '', selectedCallbackId: null, maximize3D: false,
-      showLabels: true, autoOrbit: true, activeInspector: null,
+      activeTab: 'command3d', selectedRound: cloudData.cycle.currentRound || 1,
+      maximize3D: false, showLabels: true, autoOrbit: true,
     };
 
     function toggleLandingAuthDrawer(open) {
@@ -403,452 +403,424 @@
       ['sceneContainer', 'sceneLabelsLayer', 'leftDrawer', 'workspaceOverlay', 'cameraDock'].forEach((id) => {
         document.getElementById(id)?.classList.toggle('hidden', !loggedIn);
       });
-    const escapeHTML = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    const formatKES = (a) => 'KES ' + (Number(a) || 0).toLocaleString('en-KE', { maximumFractionDigits: 0 });
-    const getSortedMembers = () => [...cloudData.members].sort((a, b) => a.payoutOrder - b.payoutOrder);
-    const getMemberById = (id) => cloudData.members.find((m) => m.id === id);
-    const getRoundLabel = (r) => `${MONTHS[(cloudData.cycle.startMonthIndex + r - 1) % 12]} ${cloudData.cycle.year + Math.floor((cloudData.cycle.startMonthIndex + r - 1) / 12)}`;
-    const getRoundRecipient = (r) => { const s = getSortedMembers(); return s.length ? s[(r - 1) % s.length] : null; };
-    const getRoundStats = (r) => {
-      const members = getSortedMembers();
-      const expectedTotal = members.length * cloudData.cycle.monthlyAmount;
-      const records = cloudData.monthlyContributions.filter((c) => c.round === r);
-      const collectedPrincipal = records.reduce((s, x) => s + Number(x.amountPaid || 0), 0);
-      const collectedPenalties = records.reduce((s, x) => s + Number(x.penalty || 0), 0);
-      const paidCount = members.filter((m) => records.some((x) => x.memberId === m.id && x.amountPaid >= cloudData.cycle.monthlyAmount)).length;
-      const payout = cloudData.payouts.find((p) => p.round === r) || null;
-      const progressPct = expectedTotal > 0 ? Math.min(100, Math.round((collectedPrincipal / expectedTotal) * 100)) : 0;
-      return { expectedTotal, collectedPrincipal, collectedPenalties, paidCount, totalMembers: members.length, payout, progressPct };
-    };
-    const getMemberTotalContributed = (id) => {
-      const monthly = cloudData.monthlyContributions.filter((c) => c.memberId === id).reduce((s, c) => s + Number(c.amountPaid || 0), 0);
-      const fns = cloudData.occasionalFunctions.reduce((sum, fn) => sum + Number((fn.contributions.find((x) => x.memberId === id)?.amountPaid) || 0), 0);
-      return { monthly, fns, total: monthly + fns };
-    };
-    const getAssetSummary = () => cloudData.assets.reduce((a, x) => ({
-      totalCurrentValue: a.totalCurrentValue + Number(x.currentValue || 0),
-      totalPurchaseCost: a.totalPurchaseCost + Number(x.purchaseCost || 0),
-      totalRentalIncome: a.totalRentalIncome + Number(x.rentalIncome || 0),
-      count: a.count + 1,
-    }), { totalCurrentValue: 0, totalPurchaseCost: 0, totalRentalIncome: 0, count: 0 });
-    const getMeetingAttendanceStats = (mtg) => {
-      const total = cloudData.members.length || 1;
-      const present = (mtg.attendeeIds || []).filter((id) => cloudData.members.some((m) => m.id === id)).length;
-      return { present, total, pct: Math.min(100, Math.round((present / total) * 100)) };
-    };
-    const hasPermission = (k, label) => {
-      if (!cloudData.permissions?.[k]) { showToast(`Locked: ${label}`, 'error'); return false; }
-      return true;
-    };
-    const logActivity = (category, text) => {
-      cloudData.activityLog.unshift({ id: 'act_' + Date.now(), timestamp: nowStamp().slice(0, 16), category, text });
-      if (cloudData.activityLog.length > 50) cloudData.activityLog.length = 50;
-    };
-
-    function initSupabaseClient() {
-      try {
-        if (window.supabase && supabaseCfg?.url && supabaseCfg?.anonKey) {
-          supabaseClient = window.supabase.createClient(supabaseCfg.url, supabaseCfg.anonKey);
-          isLiveSupabase = true;
-          cloudData.integrations.supabase.status = 'Live Connected';
-          return true;
-        }
-      } catch (_) {}
-      supabaseClient = null; isLiveSupabase = false;
-      cloudData.integrations.supabase.status = 'Local Cache';
-      return false;
     }
-
-    async function pullFromCloud() {
-      if (!initSupabaseClient()) return false;
-      try {
-        const { data, error } = await supabaseClient.from(supabaseCfg.tableName || 'chama_snapshots')
-          .select('payload').eq('id', supabaseCfg.rowId || 'baraka_umoja_main').maybeSingle();
-        if (error) throw error;
-        if (data?.payload) {
-          cloudData = { ...getSeedCloudData(), ...data.payload };
-          writeCloudCache(cloudData);
-          if (window.chamaScene) window.chamaScene.rebuild();
-          renderApp();
-          return true;
-        }
-      } catch (_) { isLiveSupabase = false; }
-      return false;
-    }
-
-    async function pushToCloud(toastMsg = null) {
-      cloudData.meta.lastSyncedAt = new Date().toISOString();
-      writeCloudCache(cloudData);
-      if (initSupabaseClient()) {
-        try {
-          await supabaseClient.from(supabaseCfg.tableName || 'chama_snapshots').upsert({
-            id: supabaseCfg.rowId || 'baraka_umoja_main', payload: cloudData, updated_at: cloudData.meta.lastSyncedAt,
-          }, { onConflict: 'id' });
-        } catch (_) { isLiveSupabase = false; }
-      }
-      if (window.chamaScene) window.chamaScene.rebuild();
-      if (toastMsg) showToast(toastMsg);
-    }
-
-    class Chama3DScene {
-      constructor(containerEl, labelsEl, tooltipEl) {
-        this.container = containerEl; this.labelsEl = labelsEl; this.tooltipEl = tooltipEl;
-        this.nodeMap = new Map(); this.pickables = []; this.beams = []; this.pulseRings = []; this.rotators = [];
-        this.cameraTween = null; this.fallbackMode = false;
-        this.init();
-      }
-      init() {
-        try {
-          if (!window.THREE) throw new Error('No THREE');
-          this.scene = new THREE.Scene();
-          this.scene.fog = new THREE.FogExp2(0x050b14, 0.0145);
-          const w = this.container.clientWidth || window.innerWidth, h = this.container.clientHeight || window.innerHeight;
-          this.camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 220);
-          this.camera.position.set(0, 22, 34);
-          this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-          this.renderer.setSize(w, h);
-          this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          this.container.innerHTML = '';
-          this.container.appendChild(this.renderer.domElement);
-          if (THREE.OrbitControls) {
-            this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
-            this.controls.enableDamping = true; this.controls.target.set(0, 1.5, 0);
-            this.controls.autoRotate = uiState.autoOrbit; this.controls.autoRotateSpeed = 0.35;
-          }
-          this.clock = new THREE.Clock();
-          this.raycaster = new THREE.Raycaster();
-          this.pointer = new THREE.Vector2(-99, -99);
-          this.scene.add(new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 0.75));
-          const key = new THREE.DirectionalLight(0xe0f2fe, 1.1); key.position.set(18, 32, 20); this.scene.add(key);
-          this.scene.add(new THREE.GridHelper(64, 32, 0x1e3a5f, 0x0d213d));
-          this.dynamicGroup = new THREE.Group(); this.fxGroup = new THREE.Group();
-          this.scene.add(this.dynamicGroup); this.scene.add(this.fxGroup);
-          this.rebuild();
-          window.addEventListener('resize', () => this.onResize());
-          this.renderer.domElement.addEventListener('click', (e) => this.onClick(e));
-          this.animate();
-        } catch (_) { this.fallbackMode = true; }
-      }
-      onResize() {
-        if (this.fallbackMode) return;
-        const w = this.container.clientWidth || window.innerWidth, h = this.container.clientHeight || window.innerHeight;
-        this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.renderer.setSize(w, h);
-      }
-      onClick(e) {
-        const rect = this.renderer.domElement.getBoundingClientRect();
-        this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        this.raycaster.setFromCamera(this.pointer, this.camera);
-        const hits = this.raycaster.intersectObjects(this.pickables, false);
-        if (hits.length) focus3DNode(hits[0].object.userData.nodeId);
-      }
-      registerNode({ id, group, anchor, meta, labelHTML, dotColor = '#38bdf8' }) {
-        group.traverse((o) => { if (o.isMesh) { o.userData.nodeId = id; this.pickables.push(o); } });
-        this.dynamicGroup.add(group);
-        const el = document.createElement('div');
-        el.className = 'scene-label';
-        el.innerHTML = `<span class="dot" style="background:${dotColor}"></span>${labelHTML}`;
-        el.addEventListener('click', (e) => { e.stopPropagation(); focus3DNode(id); });
-        this.labelsEl.appendChild(el);
-        this.nodeMap.set(id, { id, group, anchor, meta, labelEl: el });
-      }
-      rebuild() {
-        if (this.fallbackMode) return;
-        while (this.dynamicGroup.children.length) this.dynamicGroup.remove(this.dynamicGroup.children[0]);
-        this.nodeMap.clear(); this.pickables = []; this.rotators = []; this.labelsEl.innerHTML = '';
-        const r = cloudData.cycle.currentRound, stats = getRoundStats(r), members = getSortedMembers();
-        const vGroup = new THREE.Group();
-        const core = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.2, 4.5, 24), new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x06b6d4, emissiveIntensity: 0.45 }));
-        core.position.y = 2.4; vGroup.add(core);
-        this.registerNode({ id: 'vault', group: vGroup, anchor: new THREE.Vector3(0, 5, 0), meta: { kind: 'vault' }, labelHTML: `<strong>R${r} Pot</strong> • ${stats.progressPct}%`, dotColor: '#06b6d4' });
-        members.forEach((m, i) => {
-          const a = (i / Math.max(1, members.length)) * Math.PI * 2;
-          const x = Math.cos(a) * 8.8, z = Math.sin(a) * 8.8;
-          const g = new THREE.Group(); g.position.set(x, 0, z);
-          const orb = new THREE.Mesh(new THREE.SphereGeometry(0.62, 16, 16), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.35 }));
-          orb.position.y = 1.6; g.add(orb);
-          this.registerNode({ id: `member_${m.id}`, group: g, anchor: new THREE.Vector3(x, 2.7, z), meta: { kind: 'member', memberId: m.id }, labelHTML: `#${m.payoutOrder} ${escapeHTML(m.fullName.split(' ')[0])}`, dotColor: '#10b981' });
-        });
-      }
-      fireBeam(fromId, toId, color = 0x10b981) {
-        const a = this.nodeMap.get(fromId)?.anchor, b = this.nodeMap.get(toId)?.anchor;
-        if (!a || !b) return;
-        const mid = a.clone().lerp(b, 0.5); mid.y += 4;
-        const curve = new THREE.QuadraticBezierCurve3(a.clone(), mid, b.clone());
-        const packet = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 12), new THREE.MeshBasicMaterial({ color }));
-        this.fxGroup.add(packet);
-        this.beams.push({ curve, packet, t: 0 });
-      }
-      flyTo(p, t) {
-        if (!this.controls) return;
-        this.cameraTween = { sp: this.camera.position.clone(), ep: p.clone(), st: this.controls.target.clone(), et: t.clone(), el: 0, dur: 0.8 };
-      }
-      focusNode(id) {
-        const n = this.nodeMap.get(id);
-        if (!n) return;
-        this.flyTo(n.anchor.clone().add(new THREE.Vector3(6, 5, 8)), n.anchor.clone());
-      }
-      animate() {
-        requestAnimationFrame(() => this.animate());
-        if (this.fallbackMode) return;
-        const dt = Math.min(0.05, this.clock.getDelta());
-        if (this.cameraTween) {
-          this.cameraTween.el += dt;
-          const p = Math.min(1, this.cameraTween.el / this.cameraTween.dur);
-          this.camera.position.lerpVectors(this.cameraTween.sp, this.cameraTween.ep, p);
-          this.controls.target.lerpVectors(this.cameraTween.st, this.cameraTween.et, p);
-          if (p >= 1) this.cameraTween = null;
-        }
-        for (let i = this.beams.length - 1; i >= 0; i--) {
-          const b = this.beams[i]; b.t += dt * 1.1;
-          if (b.t >= 1) { this.fxGroup.remove(b.packet); this.beams.splice(i, 1); }
-          else b.packet.position.copy(b.curve.getPointAt(b.t));
-        }
-        this.controls?.update();
-        this.renderer.render(this.scene, this.camera);
-        if (!uiState.showLabels) { this.labelsEl.style.display = 'none'; return; }
-        this.labelsEl.style.display = 'block';
-        const w = this.container.clientWidth || window.innerWidth, h = this.container.clientHeight || window.innerHeight;
-        this.nodeMap.forEach((n) => {
-          const v = n.anchor.clone().project(this.camera);
-          const sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
-          const hide = v.z > 1 || sx < 10 || sx > w - 10 || sy < 56 || sy > h - 60;
-          n.labelEl.style.display = hide ? 'none' : 'block';
-          if (!hide) { n.labelEl.style.left = sx + 'px'; n.labelEl.style.top = sy + 'px'; }
-        });
-      }
-    }
-
-    function flyCameraPreset(preset) {
-      const m = { overview: [[0, 22, 34], [0, 1.5, 0]], rotation: [[0, 13, 18], [0, 2, 0]], vault: [[8, 8.5, 11], [0, 3.8, 0]], assets: [[-24, 14, 18], [-11, 2.5, 8]], functions: [[24, 12, 12], [15, 2.8, 2]], gateways: [[6, 15, 34], [2, 3, 19]] }[preset] || [[0, 22, 34], [0, 1.5, 0]];
-      window.chamaScene?.flyTo(new THREE.Vector3(...m[0]), new THREE.Vector3(...m[1]));
-    }
-    function toggleMaximize3D() { uiState.maximize3D = !uiState.maximize3D; renderApp(); }
-    function focus3DNode(id) { window.chamaScene?.focusNode(id); openInspectorForNode(id); }
-    function closeInspector() { document.getElementById('inspectorDrawer').classList.add('translate-x-full'); }
-    function openInspectorForNode(id) {
-      const d = document.getElementById('inspectorDrawer');
-      document.getElementById('inspectorTitle').textContent = id;
-      document.getElementById('inspectorBody').innerHTML = `<p class="text-xs text-slate-300">Selected 3D node: <strong class="font-mono text-cyan-300">${escapeHTML(id)}</strong></p>`;
-      d.classList.remove('translate-x-full');
-    }
-    function showToast(msg, type = 'success') {
-      const box = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto glass-strong px-3.5 py-2.5 rounded-xl border text-xs font-medium ${type === 'error' ? 'border-rose-500/50 text-rose-100' : 'border-emerald-500/40 text-slate-100'}`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
-    }
-    function openModal(title, html) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').innerHTML = html;
-      const m = document.getElementById('actionModal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeModal() { const m = document.getElementById('actionModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function openConfirm(title, msg, cb) {
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMessage').textContent = msg;
-      const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex');
-      document.getElementById('confirmCancelBtn').onclick = () => { m.classList.add('hidden'); m.classList.remove('flex'); };
-      document.getElementById('confirmOkBtn').onclick = () => { m.classList.add('hidden'); m.classList.remove('flex'); cb(); };
-    }
-    function toggleMobileDrawer(open) {
-      document.getElementById('leftDrawer').classList.toggle('-translate-x-full', !open);
-      document.getElementById('mobileDrawerBackdrop').classList.toggle('hidden', !open);
-    }
-    async function cycleActiveChapter() {
-      cloudData.meta.chapter = CHAPTERS[(CHAPTERS.indexOf(cloudData.meta.chapter) + 1) % CHAPTERS.length];
-      await pushToCloud(`Chapter: ${cloudData.meta.chapter}`);
-      renderApp();
-    }
-    function handleSessionToggle() { currentSession = null; saveSession(null); isSignedOutView = false; renderApp(); }
-    function switchTab(tab) {
-      if (!currentSession) return;
-      if (!isAdmin() && !MEMBER_ALLOWED_TABS.has(tab)) return showToast('Admin access only.', 'error');
-      uiState.activeTab = tab; uiState.maximize3D = false; toggleMobileDrawer(false); renderApp();
-    }
-
-    function updateNavigationStyles() {
-      const admin = isAdmin();
-      document.getElementById('drawerChapterLabel').textContent = cloudData.meta.chapter;
-      document.getElementById('headerChapterTag').textContent = admin ? `${cloudData.meta.chapter} • ADMIN` : `${currentSession?.name || 'Member'} • MEMBER`;
-      document.getElementById('drawerRoundBadge').textContent = `R${cloudData.cycle.currentRound}`;
-      document.getElementById('drawerOpenFnBadge').textContent = String(cloudData.occasionalFunctions.filter((f) => f.status === 'Open').length);
-      document.getElementById('drawerUpcomingMeetingBadge').textContent = String(cloudData.meetings.filter((m) => m.status === 'Upcoming').length);
-      document.getElementById('drawerCallbackCountBadge').textContent = String(cloudData.callbackLogs.length);
-      document.getElementById('drawerSmsCountBadge').textContent = String(cloudData.esmsOutbox.length);
-      document.querySelectorAll('.drawer-nav-btn, .bottom-nav-btn').forEach((btn) => {
-        const tab = btn.dataset.tab;
-        btn.style.display = (admin || MEMBER_ALLOWED_TABS.has(tab)) ? '' : 'none';
-        btn.classList.toggle('text-cyan-300', tab === uiState.activeTab);
-      });
-      document.getElementById('resetDemoBtnDrawer').style.display = admin ? '' : 'none';
-    }
-
-    function renderLoginPortal() {
-      const mode = window.__loginMode || 'admin';
-      return `
-        <div class="space-y-4 text-xs">
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-800 font-bold">
-            <button type="button" onclick="window.__loginMode='admin';renderApp()" class="py-2 rounded-lg ${mode === 'admin' ? 'bg-cyan-600 text-white' : 'text-slate-400'}">Admin</button>
-            <button type="button" onclick="window.__loginMode='member';renderApp()" class="py-2 rounded-lg ${mode === 'member' ? 'bg-emerald-600 text-white' : 'text-slate-400'}">Member / Staff</button>
-          </div>
-          <form onsubmit="submitLogin(event,'${mode}')" class="space-y-3">
-            <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">${mode === 'admin' ? 'Admin Email' : 'Registered Phone'}</span><input id="loginIdentifier" required placeholder="${mode === 'admin' ? 'admin002@gmail.com' : '0712 345 678'}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
-            <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">${mode === 'admin' ? 'Password' : 'PIN'}</span><input id="loginSecret" type="password" required placeholder="••••••••" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
-            <button type="submit" class="w-full py-2.5 rounded-xl ${mode === 'admin' ? 'bg-cyan-600 hover:bg-cyan-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-white font-bold">Sign In</button>
-          </form>
-        </div>`;
-    }
-
-    function submitLogin(e, mode) {
-      e.preventDefault();
-      const id = document.getElementById('loginIdentifier').value.trim();
-      const secret = document.getElementById('loginSecret').value.trim();
-      if (mode === 'admin') {
-        if (id.toLowerCase() === (cloudData.meta.adminEmail || 'admin002@gmail.com').toLowerCase() && secret === (cloudData.meta.adminPin || 'admin123')) {
-          currentSession = { role: 'admin', name: 'Admin002', email: id };
-          saveSession(currentSession); toggleLandingAuthDrawer(false); uiState.activeTab = 'command3d'; renderApp();
-        } else showToast('Invalid Admin credentials.', 'error');
-        return;
-      }
-      const member = cloudData.members.find((m) => to254(m.phone) === to254(id));
-      if (!member || member.status === 'Suspended' || secret !== (member.pin || '1234')) return showToast('Invalid Member login.', 'error');
-      currentSession = { role: 'member', memberId: member.id, name: member.fullName, phone: member.phone };
-      saveSession(currentSession); toggleLandingAuthDrawer(false); uiState.activeTab = 'command3d'; renderApp();
-    }
-
-    function renderMeetingsView() {
-      const sorted = getSortedMembers();
-      const admin = isAdmin();
-      const list = cloudData.meetings;
-      return `
-        <div class="space-y-4">
-          ${!list.length ? `<div class="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-700 rounded-xl">No meetings recorded yet.${admin ? ' Click <strong>Schedule</strong> to record a meeting & minutes.' : ''}</div>` : ''}
-          ${list.map((mtg) => {
-            const att = getMeetingAttendanceStats(mtg);
-            return `
-              <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/60 space-y-3">
-                <div class="flex flex-wrap justify-between items-start gap-2">
-                  <div>
-                    <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold mb-1">
-                      <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${escapeHTML(mtg.meetingType)}</span>
-                      <span class="px-2 py-0.5 rounded ${mtg.status === 'Upcoming' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${escapeHTML(mtg.status)}</span>
-                      <span class="text-slate-400 font-mono">${escapeHTML(mtg.scheduledDate)} • ${escapeHTML(mtg.scheduledTime)}</span>
-                    </div>
-                    <h4 class="text-sm font-extrabold text-white">${escapeHTML(mtg.title)}</h4>
-                    <p class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-indigo-400"></i><strong>Held at:</strong> ${escapeHTML(mtg.venue)}</p>
-                  </div>
-                  ${admin ? `<button type="button" onclick="openMeetingModal('${mtg.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600/30 text-indigo-300 text-[11px] font-bold">Edit / Record Minutes</button>` : ''}
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
-                  <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800"><p class="text-[10px] font-bold uppercase text-cyan-400 mb-1">What Was Done / Agenda</p><p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.agenda || '—')}</p></div>
-                  <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800"><p class="text-[10px] font-bold uppercase text-emerald-400 mb-1">Previous Meeting Concerns</p><p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.prevMinutesRemarks || '—')}</p></div>
-                  <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800"><p class="text-[10px] font-bold uppercase text-indigo-400 mb-1">Minutes</p><p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.minutes || '—')}</p></div>
-                </div>
-                <div class="text-[11px] text-slate-400">Roll Call: <strong class="text-indigo-300">${att.present}/${att.total} (${att.pct}%)</strong></div>
-              </div>`;
-          }).join('')}
-        </div>`;
-    }
-
-    function openMeetingModal(id = null) {
-      if (!isAdmin()) return showToast('Admin only.', 'error');
-      const m = id ? cloudData.meetings.find((x) => x.id === id) : null;
-      openModal(m ? 'Edit Meeting & Minutes' : 'Record Meeting & Minutes', `
-        <form onsubmit="submitMeetingForm(event,${m ? `'${m.id}'` : 'null'})" class="space-y-3 text-xs">
-          <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Title</span><input id="mtgTitle" required value="${m ? escapeHTML(m.title) : ''}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
-          <div class="grid grid-cols-3 gap-2">
-            <label><span class="text-[10px] font-bold uppercase text-slate-400">Type</span><select id="mtgType" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"><option>Monthly Review</option><option>AGM</option><option>Welfare / Special</option></select></label>
-            <label><span class="text-[10px] font-bold uppercase text-slate-400">Date</span><input id="mtgDate" type="date" required value="${m ? m.scheduledDate : todayISO()}" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
-            <label><span class="text-[10px] font-bold uppercase text-slate-400">Time</span><input id="mtgTime" type="time" required value="${m ? m.scheduledTime : '14:00'}" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
-          </div>
-          <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Where Held</span><input id="mtgVenue" required value="${m ? escapeHTML(m.venue) : ''}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
-          <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Agenda &amp; Items Done</span><textarea id="mtgAgenda" rows="2" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.agenda || '') : ''}</textarea></label>
-          <label class="block"><span class="text-[10px] font-bold uppercase text-emerald-400">Previous Meeting Concerns</span><textarea id="mtgPrevRemarks" rows="2" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.prevMinutesRemarks || '') : ''}</textarea></label>
-          <label class="block"><span class="text-[10px] font-bold uppercase text-indigo-400">Minutes</span><textarea id="mtgMinutes" rows="4" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.minutes || '') : ''}</textarea></label>
-          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">Cancel</button><button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold">Save</button></div>
-        </form>`);
-    }
-
-    async function submitMeetingForm(e, id) {
-      e.preventDefault();
-      const payload = {
-        title: document.getElementById('mtgTitle').value.trim(), meetingType: document.getElementById('mtgType').value,
-        scheduledDate: document.getElementById('mtgDate').value, scheduledTime: document.getElementById('mtgTime').value,
-        venue: document.getElementById('mtgVenue').value.trim(), agenda: document.getElementById('mtgAgenda').value.trim(),
-        prevMinutesRemarks: document.getElementById('mtgPrevRemarks').value.trim(), minutes: document.getElementById('mtgMinutes').value.trim(),
-      };
-      if (id) Object.assign(cloudData.meetings.find((x) => x.id === id), payload);
-      else cloudData.meetings.unshift({ id: 'mtg_' + Date.now(), ...payload, status: 'Completed', attendeeIds: [] });
-      closeModal(); await pushToCloud('Meeting saved.'); renderApp();
-    }
-
-    function openQuickCallbackModal() {
-      if (!isAdmin()) return showToast('Admin only.', 'error');
-      const members = getSortedMembers();
-      openModal('Fire Callback', `<form onsubmit="event.preventDefault();closeModal();showToast('Callback queued.');" class="space-y-3 text-xs"><select class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${members.map((m) => `<option>${escapeHTML(m.fullName)}</option>`).join('')}</select><button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-bold">Emit</button></form>`);
-    }
-    function openLookupPalette() { document.getElementById('lookupPaletteModal').classList.remove('hidden'); document.getElementById('lookupPaletteModal').classList.add('flex'); }
-    function closeLookupPalette() { document.getElementById('lookupPaletteModal').classList.add('hidden'); document.getElementById('lookupPaletteModal').classList.remove('flex'); }
-
-    function wrapDesk(html) { return `<div class="pointer-events-auto max-w-6xl mx-auto glass rounded-2xl border border-slate-700/60 p-4 sm:p-6 mb-16">${html}</div>`; }
-
-    function renderApp() {
-      syncAuthGateVisibility();
-      if (!currentSession) {
-        const host = document.getElementById('landingLoginHost');
-        if (host) host.innerHTML = renderLoginPortal();
-        return;
-      }
-      updateNavigationStyles();
-      const vc = document.getElementById('viewContainer');
-      const titleEl = document.getElementById('pageTitle');
-      const primaryEl = document.getElementById('pagePrimaryAction');
-      primaryEl.innerHTML = '';
-      if (uiState.maximize3D) { vc.innerHTML = ''; return; }
-      const admin = isAdmin();
-      switch (uiState.activeTab) {
-        case 'command3d':
-          titleEl.textContent = admin ? '3D Command View (Admin)' : 'My Chama 3D View';
-          vc.innerHTML = `<div class="grid grid-cols-2 xl:grid-cols-4 gap-2.5 max-w-5xl"><div class="pointer-events-auto glass-card rounded-2xl p-3.5"><span class="text-[10px] uppercase text-slate-400 font-bold">Round ${cloudData.cycle.currentRound} Pot</span><p class="text-lg font-extrabold text-white">${formatKES(getRoundStats(cloudData.cycle.currentRound).collectedPrincipal)}</p></div><div class="pointer-events-auto glass-card rounded-2xl p-3.5"><span class="text-[10px] uppercase text-slate-400 font-bold">Members</span><p class="text-lg font-extrabold text-emerald-300">${cloudData.members.length}</p></div><div class="pointer-events-auto glass-card rounded-2xl p-3.5"><span class="text-[10px] uppercase text-slate-400 font-bold">Assets</span><p class="text-lg font-extrabold text-sky-300">${formatKES(getAssetSummary().totalCurrentValue)}</p></div><div class="pointer-events-auto glass-card rounded-2xl p-3.5"><span class="text-[10px] uppercase text-slate-400 font-bold">Meetings</span><p class="text-lg font-extrabold text-indigo-300">${cloudData.meetings.length}</p></div></div>`;
-          break;
-        case 'meetings':
-          titleEl.textContent = admin ? 'Meeting Monitor (Admin)' : 'Meetings & Minutes';
-          if (admin) primaryEl.innerHTML = `<button type="button" onclick="openMeetingModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-bold">Schedule</button>`;
-          vc.innerHTML = wrapDesk(renderMeetingsView());
-          break;
-        default:
-          titleEl.textContent = uiState.activeTab.toUpperCase();
-          vc.innerHTML = wrapDesk(`<p class="text-xs text-slate-300">Active module: <strong>${escapeHTML(uiState.activeTab)}</strong> (${admin ? 'Admin' : 'Member'} portal). Equity Paybill: <strong class="font-mono text-emerald-300">${escapeHTML(cloudData.meta.equityPaybill)}</strong></p>`);
-      }
-    }
-
-    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-    document.querySelectorAll('.drawer-nav-btn, .bottom-nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-    document.getElementById('resetDemoBtnDrawer').addEventListener('click', () => {
-      openConfirm('Clear Ledger?', 'Reset contributions, payouts, meetings, and logs to empty realistic defaults?', async () => {
-        const keepMembers = cloudData.members;
-        cloudData = getSeedCloudData();
-        cloudData.members = keepMembers;
-        await pushToCloud('Ledger cleared.');
-        renderApp();
-      });
-    });
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      setInterval(() => {
-        const n = new Date();
-        const t = document.getElementById('liveClockTime'), d = document.getElementById('liveClockDate');
-        if (t) t.textContent = n.toLocaleTimeString('en-KE', { hour12: false });
-        if (d) d.textContent = n.toLocaleDateString('en-KE', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-      }, 1000);
-      initSupabaseClient();
-      window.chamaScene = new Chama3DScene(document.getElementById('sceneContainer'), document.getElementById('sceneLabelsLayer'), document.getElementById('sceneTooltip'));
-      renderApp();
-      if (isLiveSupabase) await pullFromCloud();
-    });
   </script>
+
+  <script>
+  'use strict';
+  const escapeHTML = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const formatKES = (a) => 'KES ' + (Number(a) || 0).toLocaleString('en-KE', { maximumFractionDigits: 0 });
+  const getSortedMembers = () => [...cloudData.members].sort((a, b) => a.payoutOrder - b.payoutOrder);
+  const getRoundStats = (r) => {
+    const members = getSortedMembers();
+    const expectedTotal = members.length * cloudData.cycle.monthlyAmount;
+    const records = cloudData.monthlyContributions.filter((c) => c.round === r);
+    const collectedPrincipal = records.reduce((s, x) => s + Number(x.amountPaid || 0), 0);
+    const progressPct = expectedTotal > 0 ? Math.min(100, Math.round((collectedPrincipal / expectedTotal) * 100)) : 0;
+    return { expectedTotal, collectedPrincipal, progressPct };
+  };
+  const getAssetSummary = () => cloudData.assets.reduce((a, x) => ({
+    totalCurrentValue: a.totalCurrentValue + Number(x.currentValue || 0),
+    count: a.count + 1,
+  }), { totalCurrentValue: 0, count: 0 });
+  const getMeetingAttendanceStats = (mtg) => {
+    const total = cloudData.members.length || 1;
+    const present = (mtg.attendeeIds || []).filter((id) => cloudData.members.some((m) => m.id === id)).length;
+    return { present, total, pct: Math.min(100, Math.round((present / total) * 100)) };
+  };
+
+  function initSupabaseClient() {
+    try {
+      if (window.supabase && supabaseCfg?.url && supabaseCfg?.anonKey) {
+        supabaseClient = window.supabase.createClient(supabaseCfg.url, supabaseCfg.anonKey);
+        isLiveSupabase = true;
+        cloudData.integrations.supabase.status = 'Live Connected';
+        return true;
+      }
+    } catch (_) {}
+    supabaseClient = null;
+    isLiveSupabase = false;
+    cloudData.integrations.supabase.status = 'Local Cache';
+    return false;
+  }
+
+  async function pullFromCloud() {
+    if (!initSupabaseClient()) return false;
+    try {
+      const { data, error } = await supabaseClient.from(supabaseCfg.tableName || 'chama_snapshots')
+        .select('payload').eq('id', supabaseCfg.rowId || 'baraka_umoja_main').maybeSingle();
+      if (error) throw error;
+      if (data?.payload) {
+        cloudData = { ...getSeedCloudData(), ...data.payload };
+        writeCloudCache(cloudData);
+        window.chamaScene?.rebuild();
+        renderApp();
+        return true;
+      }
+    } catch (_) { isLiveSupabase = false; }
+    return false;
+  }
+
+  async function pushToCloud(toastMsg = null) {
+    cloudData.meta.lastSyncedAt = new Date().toISOString();
+    writeCloudCache(cloudData);
+    if (initSupabaseClient()) {
+      try {
+        await supabaseClient.from(supabaseCfg.tableName || 'chama_snapshots').upsert({
+          id: supabaseCfg.rowId || 'baraka_umoja_main', payload: cloudData, updated_at: cloudData.meta.lastSyncedAt,
+        }, { onConflict: 'id' });
+      } catch (_) { isLiveSupabase = false; }
+    }
+    window.chamaScene?.rebuild();
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  class Chama3DScene {
+    constructor(containerEl, labelsEl, tooltipEl) {
+      this.container = containerEl; this.labelsEl = labelsEl; this.tooltipEl = tooltipEl;
+      this.nodeMap = new Map(); this.pickables = []; this.beams = []; this.cameraTween = null; this.fallbackMode = false;
+      this.init();
+    }
+    init() {
+      try {
+        if (!this.container || !window.THREE) throw new Error('WebGL unavailable');
+        this.scene = new THREE.Scene();
+        this.scene.fog = new THREE.FogExp2(0x050b14, 0.0145);
+        const w = this.container.clientWidth || window.innerWidth, h = this.container.clientHeight || window.innerHeight;
+        this.camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 220);
+        this.camera.position.set(0, 22, 34);
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer.setSize(w, h);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.container.innerHTML = '';
+        this.container.appendChild(this.renderer.domElement);
+        if (THREE.OrbitControls) {
+          this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+          this.controls.enableDamping = true; this.controls.target.set(0, 1.5, 0);
+          this.controls.autoRotate = uiState.autoOrbit; this.controls.autoRotateSpeed = 0.35;
+        }
+        this.clock = new THREE.Clock();
+        this.raycaster = new THREE.Raycaster();
+        this.pointer = new THREE.Vector2(-99, -99);
+        this.scene.add(new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 0.75));
+        const key = new THREE.DirectionalLight(0xe0f2fe, 1.1); key.position.set(18, 32, 20); this.scene.add(key);
+        this.scene.add(new THREE.GridHelper(64, 32, 0x1e3a5f, 0x0d213d));
+        this.dynamicGroup = new THREE.Group(); this.fxGroup = new THREE.Group();
+        this.scene.add(this.dynamicGroup); this.scene.add(this.fxGroup);
+        this.rebuild();
+        window.addEventListener('resize', () => this.onResize());
+        this.renderer.domElement.addEventListener('click', (e) => this.onClick(e));
+        this.animate();
+      } catch (_) { this.fallbackMode = true; }
+    }
+    onResize() {
+      if (this.fallbackMode) return;
+      const w = this.container.clientWidth || window.innerWidth, h = this.container.clientHeight || window.innerHeight;
+      this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.renderer.setSize(w, h);
+    }
+    onClick(e) {
+      const rect = this.renderer.domElement.getBoundingClientRect();
+      this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this.raycaster.setFromCamera(this.pointer, this.camera);
+      const hits = this.raycaster.intersectObjects(this.pickables, false);
+      if (hits.length) focus3DNode(hits[0].object.userData.nodeId);
+    }
+    registerNode({ id, group, anchor, labelHTML, dotColor = '#38bdf8' }) {
+      group.traverse((o) => { if (o.isMesh) { o.userData.nodeId = id; this.pickables.push(o); } });
+      this.dynamicGroup.add(group);
+      const el = document.createElement('div');
+      el.className = 'scene-label';
+      el.innerHTML = `<span class="dot" style="background:${dotColor}"></span>${labelHTML}`;
+      el.addEventListener('click', (e) => { e.stopPropagation(); focus3DNode(id); });
+      this.labelsEl.appendChild(el);
+      this.nodeMap.set(id, { id, group, anchor, labelEl: el });
+    }
+    rebuild() {
+      if (this.fallbackMode) return;
+      while (this.dynamicGroup.children.length) this.dynamicGroup.remove(this.dynamicGroup.children[0]);
+      this.nodeMap.clear(); this.pickables = []; this.labelsEl.innerHTML = '';
+      const r = cloudData.cycle.currentRound, stats = getRoundStats(r), members = getSortedMembers();
+      const vGroup = new THREE.Group();
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.2, 4.5, 24), new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x06b6d4, emissiveIntensity: 0.45 }));
+      core.position.y = 2.4; vGroup.add(core);
+      this.registerNode({ id: 'vault', group: vGroup, anchor: new THREE.Vector3(0, 5, 0), labelHTML: `<strong>R${r} Pot</strong> • ${stats.progressPct}%`, dotColor: '#06b6d4' });
+      members.forEach((m, i) => {
+        const a = (i / Math.max(1, members.length)) * Math.PI * 2;
+        const x = Math.cos(a) * 8.8, z = Math.sin(a) * 8.8;
+        const g = new THREE.Group(); g.position.set(x, 0, z);
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.62, 16, 16), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.35 }));
+        orb.position.y = 1.6; g.add(orb);
+        this.registerNode({ id: `member_${m.id}`, group: g, anchor: new THREE.Vector3(x, 2.7, z), labelHTML: `#${m.payoutOrder} ${escapeHTML(m.fullName.split(' ')[0])}`, dotColor: '#10b981' });
+      });
+    }
+    flyTo(p, t) {
+      if (!this.controls) return;
+      this.cameraTween = { sp: this.camera.position.clone(), ep: p.clone(), st: this.controls.target.clone(), et: t.clone(), el: 0, dur: 0.8 };
+    }
+    focusNode(id) {
+      const n = this.nodeMap.get(id);
+      if (!n) return;
+      this.flyTo(n.anchor.clone().add(new THREE.Vector3(6, 5, 8)), n.anchor.clone());
+    }
+    animate() {
+      requestAnimationFrame(() => this.animate());
+      if (this.fallbackMode) return;
+      const dt = Math.min(0.05, this.clock.getDelta());
+      if (this.cameraTween) {
+        this.cameraTween.el += dt;
+        const p = Math.min(1, this.cameraTween.el / this.cameraTween.dur);
+        this.camera.position.lerpVectors(this.cameraTween.sp, this.cameraTween.ep, p);
+        this.controls.target.lerpVectors(this.cameraTween.st, this.cameraTween.et, p);
+        if (p >= 1) this.cameraTween = null;
+      }
+      this.controls?.update();
+      this.renderer.render(this.scene, this.camera);
+      if (!uiState.showLabels) { this.labelsEl.style.display = 'none'; return; }
+      this.labelsEl.style.display = 'block';
+      const w = this.container.clientWidth || window.innerWidth, h = this.container.clientHeight || window.innerHeight;
+      this.nodeMap.forEach((n) => {
+        const v = n.anchor.clone().project(this.camera);
+        const sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
+        const hide = v.z > 1 || sx < 10 || sx > w - 10 || sy < 56 || sy > h - 60;
+        n.labelEl.style.display = hide ? 'none' : 'block';
+        if (!hide) { n.labelEl.style.left = sx + 'px'; n.labelEl.style.top = sy + 'px'; }
+      });
+    }
+  }
+
+  function flyCameraPreset(preset) {
+    const m = { overview: [[0, 22, 34], [0, 1.5, 0]], rotation: [[0, 13, 18], [0, 2, 0]], vault: [[8, 8.5, 11], [0, 3.8, 0]], assets: [[-24, 14, 18], [-11, 2.5, 8]], functions: [[24, 12, 12], [15, 2.8, 2]], gateways: [[6, 15, 34], [2, 3, 19]] }[preset] || [[0, 22, 34], [0, 1.5, 0]];
+    window.chamaScene?.flyTo(new THREE.Vector3(...m[0]), new THREE.Vector3(...m[1]));
+  }
+  function toggleMaximize3D() { uiState.maximize3D = !uiState.maximize3D; renderApp(); }
+  function focus3DNode(id) {
+    window.chamaScene?.focusNode(id);
+    const d = document.getElementById('inspectorDrawer');
+    document.getElementById('inspectorTitle').textContent = id;
+    document.getElementById('inspectorBody').innerHTML = `<p class="text-xs text-slate-300">Selected 3D node: <strong class="font-mono text-cyan-300">${escapeHTML(id)}</strong></p>`;
+    d?.classList.remove('translate-x-full');
+  }
+  function closeInspector() { document.getElementById('inspectorDrawer')?.classList.add('translate-x-full'); }
+  function showToast(msg, type = 'success') {
+    const box = document.getElementById('toastContainer');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = `pointer-events-auto glass-strong px-3.5 py-2.5 rounded-xl border text-xs font-medium ${type === 'error' ? 'border-rose-500/50 text-rose-100' : 'border-emerald-500/40 text-slate-100'}`;
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+  function openModal(title, html) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = html;
+    const m = document.getElementById('actionModal'); m.classList.remove('hidden'); m.classList.add('flex');
+  }
+  function closeModal() { const m = document.getElementById('actionModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+  function openConfirm(title, msg, cb) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMessage').textContent = msg;
+    const m = document.getElementById('confirmModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    document.getElementById('confirmCancelBtn').onclick = () => { m.classList.add('hidden'); m.classList.remove('flex'); };
+    document.getElementById('confirmOkBtn').onclick = () => { m.classList.add('hidden'); m.classList.remove('flex'); cb(); };
+  }
+  function toggleMobileDrawer(open) {
+    document.getElementById('leftDrawer')?.classList.toggle('-translate-x-full', !open);
+    document.getElementById('mobileDrawerBackdrop')?.classList.toggle('hidden', !open);
+  }
+  async function cycleActiveChapter() {
+    cloudData.meta.chapter = CHAPTERS[(CHAPTERS.indexOf(cloudData.meta.chapter) + 1) % CHAPTERS.length];
+    await pushToCloud(`Chapter: ${cloudData.meta.chapter}`);
+    renderApp();
+  }
+  function handleSessionToggle() { currentSession = null; saveSession(null); isSignedOutView = false; renderApp(); }
+  function switchTab(tab) {
+    if (!currentSession) return;
+    if (!isAdmin() && !MEMBER_ALLOWED_TABS.has(tab)) return showToast('Admin access only.', 'error');
+    uiState.activeTab = tab; uiState.maximize3D = false; toggleMobileDrawer(false); renderApp();
+  }
+
+  function updateNavigationStyles() {
+    const admin = isAdmin();
+    document.getElementById('drawerChapterLabel').textContent = cloudData.meta.chapter;
+    document.getElementById('headerChapterTag').textContent = admin ? `${cloudData.meta.chapter} • ADMIN` : `${currentSession?.name || 'Member'} • MEMBER`;
+    document.getElementById('drawerRoundBadge').textContent = `R${cloudData.cycle.currentRound}`;
+    document.getElementById('drawerOpenFnBadge').textContent = String(cloudData.occasionalFunctions.filter((f) => f.status === 'Open').length);
+    document.getElementById('drawerUpcomingMeetingBadge').textContent = String(cloudData.meetings.filter((m) => m.status === 'Upcoming').length);
+    document.getElementById('drawerCallbackCountBadge').textContent = String(cloudData.callbackLogs.length);
+    document.getElementById('drawerSmsCountBadge').textContent = String(cloudData.esmsOutbox.length);
+    document.querySelectorAll('.drawer-nav-btn, .bottom-nav-btn').forEach((btn) => {
+      const tab = btn.dataset.tab;
+      btn.style.display = (admin || MEMBER_ALLOWED_TABS.has(tab)) ? '' : 'none';
+      btn.classList.toggle('text-cyan-300', tab === uiState.activeTab);
+    });
+    const resetBtn = document.getElementById('resetDemoBtnDrawer');
+    if (resetBtn) resetBtn.style.display = admin ? '' : 'none';
+  }
+
+  function renderLoginPortal() {
+    const mode = window.__loginMode || 'admin';
+    return `
+      <div class="space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-800 font-bold">
+          <button type="button" onclick="window.__loginMode='admin';renderApp()" class="py-2 rounded-lg ${mode === 'admin' ? 'bg-cyan-600 text-white' : 'text-slate-400'}">Admin</button>
+          <button type="button" onclick="window.__loginMode='member';renderApp()" class="py-2 rounded-lg ${mode === 'member' ? 'bg-emerald-600 text-white' : 'text-slate-400'}">Member / Staff</button>
+        </div>
+        <form onsubmit="submitLogin(event,'${mode}')" class="space-y-3">
+          <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">${mode === 'admin' ? 'Admin Email' : 'Registered Phone'}</span><input id="loginIdentifier" required placeholder="${mode === 'admin' ? 'admin002@gmail.com' : '0712 345 678'}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
+          <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">${mode === 'admin' ? 'Password' : 'PIN'}</span><input id="loginSecret" type="password" required placeholder="••••••••" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
+          <button type="submit" class="w-full py-2.5 rounded-xl ${mode === 'admin' ? 'bg-cyan-600 hover:bg-cyan-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-white font-bold">Sign In</button>
+        </form>
+      </div>`;
+  }
+
+  function submitLogin(e, mode) {
+    e.preventDefault();
+    const id = document.getElementById('loginIdentifier').value.trim();
+    const secret = document.getElementById('loginSecret').value.trim();
+    if (mode === 'admin') {
+      if (id.toLowerCase() === (cloudData.meta.adminEmail || 'admin002@gmail.com').toLowerCase() && secret === (cloudData.meta.adminPin || 'admin123')) {
+        currentSession = { role: 'admin', name: 'Admin002', email: id };
+        saveSession(currentSession); toggleLandingAuthDrawer(false); uiState.activeTab = 'command3d'; renderApp();
+      } else showToast('Invalid Admin credentials.', 'error');
+      return;
+    }
+    const member = cloudData.members.find((m) => to254(m.phone) === to254(id));
+    if (!member || member.status === 'Suspended' || secret !== (member.pin || '1234')) return showToast('Invalid Member login.', 'error');
+    currentSession = { role: 'member', memberId: member.id, name: member.fullName, phone: member.phone };
+    saveSession(currentSession); toggleLandingAuthDrawer(false); uiState.activeTab = 'command3d'; renderApp();
+  }
+
+  function renderMeetingsView() {
+    const admin = isAdmin();
+    const list = cloudData.meetings;
+    return `
+      <div class="space-y-4">
+        ${!list.length ? `<div class="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-700 rounded-xl">No meetings recorded yet.${admin ? ' Click <strong>Schedule</strong> to record a meeting &amp; minutes.' : ''}</div>` : ''}
+        ${list.map((mtg) => {
+          const att = getMeetingAttendanceStats(mtg);
+          return `
+            <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/60 space-y-3">
+              <div class="flex flex-wrap justify-between items-start gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold mb-1">
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${escapeHTML(mtg.meetingType)}</span>
+                    <span class="px-2 py-0.5 rounded ${mtg.status === 'Upcoming' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${escapeHTML(mtg.status)}</span>
+                    <span class="text-slate-400 font-mono">${escapeHTML(mtg.scheduledDate)} • ${escapeHTML(mtg.scheduledTime)}</span>
+                  </div>
+                  <h4 class="text-sm font-extrabold text-white">${escapeHTML(mtg.title)}</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-indigo-400"></i><strong>Held at:</strong> ${escapeHTML(mtg.venue)}</p>
+                </div>
+                ${admin ? `<button type="button" onclick="openMeetingModal('${mtg.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600/30 text-indigo-300 text-[11px] font-bold">Edit / Record Minutes</button>` : ''}
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800"><p class="text-[10px] font-bold uppercase text-cyan-400 mb-1">What Was Done / Agenda</p><p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.agenda || '—')}</p></div>
+                <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800"><p class="text-[10px] font-bold uppercase text-emerald-400 mb-1">Previous Meeting Concerns</p><p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.prevMinutesRemarks || '—')}</p></div>
+                <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800"><p class="text-[10px] font-bold uppercase text-indigo-400 mb-1">Minutes</p><p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.minutes || '—')}</p></div>
+              </div>
+              <div class="text-[11px] text-slate-400">Roll Call: <strong class="text-indigo-300">${att.present}/${att.total} (${att.pct}%)</strong></div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function openMeetingModal(id = null) {
+    if (!isAdmin()) return showToast('Admin only.', 'error');
+    const m = id ? cloudData.meetings.find((x) => x.id === id) : null;
+    openModal(m ? 'Edit Meeting & Minutes' : 'Record Meeting & Minutes', `
+      <form onsubmit="submitMeetingForm(event,${m ? `'${m.id}'` : 'null'})" class="space-y-3 text-xs">
+        <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Title</span><input id="mtgTitle" required value="${m ? escapeHTML(m.title) : ''}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
+        <div class="grid grid-cols-3 gap-2">
+          <label><span class="text-[10px] font-bold uppercase text-slate-400">Type</span><select id="mtgType" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"><option>Monthly Review</option><option>AGM</option><option>Welfare / Special</option></select></label>
+          <label><span class="text-[10px] font-bold uppercase text-slate-400">Date</span><input id="mtgDate" type="date" required value="${m ? m.scheduledDate : todayISO()}" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
+          <label><span class="text-[10px] font-bold uppercase text-slate-400">Time</span><input id="mtgTime" type="time" required value="${m ? m.scheduledTime : '14:00'}" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
+        </div>
+        <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Where Held</span><input id="mtgVenue" required value="${m ? escapeHTML(m.venue) : ''}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
+        <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Agenda &amp; Items Done</span><textarea id="mtgAgenda" rows="2" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.agenda || '') : ''}</textarea></label>
+        <label class="block"><span class="text-[10px] font-bold uppercase text-emerald-400">Previous Meeting Concerns</span><textarea id="mtgPrevRemarks" rows="2" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.prevMinutesRemarks || '') : ''}</textarea></label>
+        <label class="block"><span class="text-[10px] font-bold uppercase text-indigo-400">Minutes</span><textarea id="mtgMinutes" rows="4" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.minutes || '') : ''}</textarea></label>
+        <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">Cancel</button><button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold">Save</button></div>
+      </form>`);
+  }
+
+  async function submitMeetingForm(e, id) {
+    e.preventDefault();
+    const payload = {
+      title: document.getElementById('mtgTitle').value.trim(), meetingType: document.getElementById('mtgType').value,
+      scheduledDate: document.getElementById('mtgDate').value, scheduledTime: document.getElementById('mtgTime').value,
+      venue: document.getElementById('mtgVenue').value.trim(), agenda: document.getElementById('mtgAgenda').value.trim(),
+      prevMinutesRemarks: document.getElementById('mtgPrevRemarks').value.trim(), minutes: document.getElementById('mtgMinutes').value.trim(),
+    };
+    if (id) {
+      const target = cloudData.meetings.find((x) => x.id === id);
+      if (target) Object.assign(target, payload);
+    } else cloudData.meetings.unshift({ id: 'mtg_' + Date.now(), ...payload, status: 'Completed', attendeeIds: [] });
+    closeModal(); await pushToCloud('Meeting saved.'); renderApp();
+  }
+
+  function openQuickCallbackModal() {
+    if (!isAdmin()) return showToast('Admin only.', 'error');
+    const members = getSortedMembers();
+    openModal('Fire Callback', `<form onsubmit="event.preventDefault();closeModal();showToast('Callback queued.');" class="space-y-3 text-xs"><select class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${members.map((m) => `<option>${escapeHTML(m.fullName)}</option>`).join('')}</select><button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-bold">Emit</button></form>`);
+  }
+  function openLookupPalette() { const m = document.getElementById('lookupPaletteModal'); m?.classList.remove('hidden'); m?.classList.add('flex'); }
+
+  function wrapDesk(html) { return `<div class="pointer-events-auto max-w-6xl mx-auto glass rounded-2xl border border-slate-700/60 p-4 sm:p-6 mb-16">${html}</div>`; }
+
+  function renderApp() {
+    syncAuthGateVisibility();
+    if (!currentSession) {
+      const host = document.getElementById('landingLoginHost');
+      if (host) host.innerHTML = renderLoginPortal();
+      return;
+    }
+    updateNavigationStyles();
+    const vc = document.getElementById('viewContainer');
+    const titleEl = document.getElementById('pageTitle');
+    const primaryEl = document.getElementById('pagePrimaryAction');
+    if (primaryEl) primaryEl.innerHTML = '';
+    if (uiState.maximize3D) { if (vc) vc.innerHTML = ''; return; }
+    const admin = isAdmin();
+    switch (uiState.activeTab) {
+      case 'command3d':
+        titleEl.textContent = admin ? '3D Command View (Admin)' : 'My Chama 3D View';
+        vc.innerHTML = `<div class="grid grid-cols-2 xl:grid-cols-4 gap-2.5 max-w-5xl"><div class="pointer-events-auto glass-card rounded-2xl p-3.5"><span class="text-[10px] uppercase text-slate-400 font-bold">Round ${cloudData.cycle.currentRound} Pot</span><p class="text-lg font-extrabold text-white">${formatKES(getRoundStats(cloudData.cycle.currentRound).collectedPrincipal)}</p></div><div class="pointer-events-auto glass-card rounded-2xl p-3.5"><span class="text-[10px] uppercase text-slate-400 font-bold">Members</span><p class="text-lg font-extrabold text-emerald-300">${cloudData.members.length}</p></div><div class="pointer-events-auto glass-card rounded-2xl p-3.5"><span class="text-[10px] uppercase text-slate-400 font-bold">Assets</span><p class="text-lg font-extrabold text-sky-300">${formatKES(getAssetSummary().totalCurrentValue)}</p></div><div class="pointer-events-auto glass-card rounded-2xl p-3.5"><span class="text-[10px] uppercase text-slate-400 font-bold">Meetings</span><p class="text-lg font-extrabold text-indigo-300">${cloudData.meetings.length}</p></div></div>`;
+        break;
+      case 'meetings':
+        titleEl.textContent = admin ? 'Meeting Monitor (Admin)' : 'Meetings & Minutes';
+        if (admin && primaryEl) primaryEl.innerHTML = `<button type="button" onclick="openMeetingModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-bold">Schedule</button>`;
+        vc.innerHTML = wrapDesk(renderMeetingsView());
+        break;
+      default:
+        titleEl.textContent = uiState.activeTab.toUpperCase();
+        vc.innerHTML = wrapDesk(`<p class="text-xs text-slate-300">Active module: <strong>${escapeHTML(uiState.activeTab)}</strong> (${admin ? 'Admin' : 'Member'} portal). Equity Paybill: <strong class="font-mono text-emerald-300">${escapeHTML(cloudData.meta.equityPaybill)}</strong></p>`);
+    }
+  }
+
+  document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+  document.querySelectorAll('.drawer-nav-btn, .bottom-nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.getElementById('resetDemoBtnDrawer')?.addEventListener('click', () => {
+    openConfirm('Clear Ledger?', 'Reset contributions, payouts, meetings, and logs to empty realistic defaults?', async () => {
+      const keepMembers = cloudData.members;
+      cloudData = getSeedCloudData();
+      cloudData.members = keepMembers;
+      await pushToCloud('Ledger cleared.');
+      renderApp();
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    setInterval(() => {
+      const n = new Date();
+      const t = document.getElementById('liveClockTime'), d = document.getElementById('liveClockDate');
+      if (t) t.textContent = n.toLocaleTimeString('en-KE', { hour12: false });
+      if (d) d.textContent = n.toLocaleDateString('en-KE', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    }, 1000);
+    initSupabaseClient();
+    window.chamaScene = new Chama3DScene(document.getElementById('sceneContainer'), document.getElementById('sceneLabelsLayer'), document.getElementById('sceneTooltip'));
+    renderApp();
+    if (isLiveSupabase) await pullFromCloud();
+  });
+</script>
 </body>
 </html>
