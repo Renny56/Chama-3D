@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -18,7 +19,9 @@
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -43,7 +46,9 @@
     :root {
       color-scheme: dark;
     }
-    html, body {
+
+    html,
+    body {
       margin: 0;
       padding: 0;
       background: #050b14;
@@ -52,49 +57,66 @@
       overflow: hidden;
       height: 100%;
     }
+
     .glass {
       background: rgba(9, 17, 32, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(148, 163, 184, 0.16);
     }
+
     .glass-strong {
       background: rgba(7, 14, 27, 0.90);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(148, 163, 184, 0.22);
     }
+
     .glass-card {
       background: rgba(15, 25, 46, 0.68);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.14);
     }
+
     .glass-card:hover {
       border-color: rgba(56, 189, 248, 0.35);
     }
+
     .cyan-glow {
-      box-shadow: 0 0 24px rgba(6, 182, 212, 0.18), inset 0 1px 0 rgba(255,255,255,0.06);
+      box-shadow: 0 0 24px rgba(6, 182, 212, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
+
     .emerald-glow {
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255,255,255,0.06);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
+
     .scroll-thin::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
+
     .scroll-thin::-webkit-scrollbar-track {
       background: transparent;
     }
+
     .scroll-thin::-webkit-scrollbar-thumb {
       background: rgba(100, 116, 139, 0.45);
       border-radius: 9999px;
     }
+
     .scroll-thin::-webkit-scrollbar-thumb:hover {
       background: rgba(56, 189, 248, 0.6);
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 
     /* 3D floating labels */
     .scene-label {
@@ -115,12 +137,14 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
       user-select: none;
     }
+
     .scene-label:hover {
       transform: translate(-50%, -108%) scale(1.06);
       border-color: #38bdf8;
       background: rgba(12, 28, 56, 0.95);
       z-index: 30 !important;
     }
+
     .scene-label .dot {
       display: inline-block;
       width: 6px;
@@ -131,10 +155,22 @@
     }
 
     @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.9; }
-      70% { transform: scale(1.25); opacity: 0; }
-      100% { transform: scale(1.25); opacity: 0; }
+      0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+      }
+
+      70% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
     }
+
     .pulse-ring::after {
       content: '';
       position: absolute;
@@ -144,24 +180,50 @@
       animation: pulseRing 2s infinite ease-out;
       pointer-events: none;
     }
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(18px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    .animate-slide-in { animation: slideInRight 0.2s ease-out; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fadeUp 0.2s ease-out; }
 
-    .pb-safe { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .animate-slide-in {
+      animation: slideInRight 0.2s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    .pb-safe {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
     .canvas-container {
       position: fixed;
       inset: 0;
       z-index: 0;
       background: radial-gradient(circle at 50% 42%, #0c1f3a 0%, #060d1b 58%, #03070e 100%);
     }
+
     .canvas-container canvas {
       display: block;
       width: 100% !important;
@@ -170,6 +232,7 @@
     }
   </style>
 </head>
+
 <body class="bg-obsidian text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
 
   <!-- ===================================================================== -->
@@ -177,50 +240,57 @@
   <!-- ===================================================================== -->
   <div id="sceneContainer" class="canvas-container" aria-label="Interactive 3D Chama Ecosystem"></div>
   <div id="sceneLabelsLayer" class="fixed inset-0 z-[2] pointer-events-none overflow-hidden"></div>
-  <div id="sceneTooltip" class="fixed z-[35] pointer-events-none hidden px-3 py-2 rounded-xl glass-strong text-xs shadow-2xl max-w-xs border border-cyan-500/40"></div>
+  <div id="sceneTooltip"
+    class="fixed z-[35] pointer-events-none hidden px-3 py-2 rounded-xl glass-strong text-xs shadow-2xl max-w-xs border border-cyan-500/40">
+  </div>
 
   <!-- Live Callback Packet Banner -->
-  <div id="liveBeamBanner" class="fixed bottom-20 lg:bottom-20 left-1/2 -translate-x-1/2 z-[28] pointer-events-none opacity-0 transition-all duration-300">
-    <div class="glass-strong px-4 py-2 rounded-full border border-emerald-400/40 flex items-center gap-2.5 text-xs font-semibold shadow-2xl">
+  <div id="liveBeamBanner"
+    class="fixed bottom-20 lg:bottom-20 left-1/2 -translate-x-1/2 z-[28] pointer-events-none opacity-0 transition-all duration-300">
+    <div
+      class="glass-strong px-4 py-2 rounded-full border border-emerald-400/40 flex items-center gap-2.5 text-xs font-semibold shadow-2xl">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
       <span id="liveBeamText" class="text-emerald-200 font-mono">Callback active...</span>
     </div>
   </div>
 
   <!-- Toast Stack -->
-  <div id="toastContainer" class="fixed top-16 right-4 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100vw-2rem)]"></div>
+  <div id="toastContainer"
+    class="fixed top-16 right-4 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100vw-2rem)]"></div>
 
   <!-- ===================================================================== -->
   <!-- LEFT COLLAPSIBLE NAVIGATION SIDEBAR                                   -->
   <!-- ===================================================================== -->
-  <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-[44] bg-black/60 backdrop-blur-xs hidden lg:hidden"></div>
-  <aside id="leftDrawer" class="fixed inset-y-0 left-0 z-[45] w-68 max-w-[85vw] glass-strong border-r border-slate-700/50 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out" style="width: 17rem;">
+  <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)"
+    class="fixed inset-0 z-[44] bg-black/60 backdrop-blur-xs hidden lg:hidden"></div>
+  <aside id="leftDrawer"
+    class="fixed inset-y-0 left-0 z-[45] w-68 max-w-[85vw] glass-strong border-r border-slate-700/50 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out"
+    style="width: 17rem;">
     <!-- Brand & Active Chapter -->
     <div class="p-4 border-b border-slate-700/50">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-lg shrink-0 relative">
-            <i class="fa-solid fa-cubes text-base"></i>
+          <div
+            class="w-10 h-10 rounded-xl overflow-hidden border border-cyan-500/30 shadow-lg shrink-0 relative bg-slate-900">
+            <img src="chama-logo.jpg" alt="Chama Logo" class="w-full h-full object-cover object-top" />
           </div>
           <div class="min-w-0">
             <h1 class="text-sm font-extrabold tracking-tight text-white truncate">Chama 3D OS</h1>
             <p class="text-[11px] text-cyan-300/80 font-mono truncate">Baraka Umoja • v2.0</p>
           </div>
         </div>
-        <button type="button" onclick="toggleMobileDrawer(false)" class="lg:hidden w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center">
+        <button type="button" onclick="toggleMobileDrawer(false)"
+          class="lg:hidden w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <div class="flex items-center justify-between gap-1.5">
-        <button type="button" onclick="cycleActiveChapter()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition truncate max-w-[68%]">
+        <button type="button" onclick="cycleActiveChapter()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition truncate max-w-full">
           <i class="fa-solid fa-location-dot text-[10px]"></i>
           <span id="drawerChapterLabel" class="truncate">Main chapter</span>
         </button>
-        <span id="drawerCloudBadge" class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="drawerCloudText">Demo</span>
-        </span>
       </div>
     </div>
 
@@ -229,13 +299,18 @@
       <div>
         <p class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">3D Spatial & Lookup</p>
         <div class="space-y-0.5">
-          <button data-tab="command3d" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-cube w-4 text-center"></i><span>3D Command View</span></span>
+          <button data-tab="command3d"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-cube w-4 text-center"></i><span>3D Command
+                View</span></span>
             <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-300">LIVE</span>
           </button>
-          <button data-tab="lookup" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-magnifying-glass w-4 text-center"></i><span>Global Lookups</span></span>
-            <kbd class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">^K</kbd>
+          <button data-tab="lookup"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i
+                class="fa-solid fa-magnifying-glass w-4 text-center"></i><span>Global Lookups</span></span>
+            <kbd
+              class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">^K</kbd>
           </button>
         </div>
       </div>
@@ -243,40 +318,62 @@
       <div>
         <p class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">Chama Operations</p>
         <div class="space-y-0.5">
-          <button data-tab="rotation" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-arrows-rotate w-4 text-center"></i><span>Monthly Rotation</span></span>
-            <span id="drawerRoundBadge" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300">R3</span>
+          <button data-tab="rotation"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i
+                class="fa-solid fa-arrows-rotate w-4 text-center"></i><span>Monthly Rotation</span></span>
+            <span id="drawerRoundBadge"
+              class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300">R3</span>
           </button>
-          <button data-tab="functions" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-champagne-glasses w-4 text-center"></i><span>Occasional Functions</span></span>
-            <span id="drawerOpenFnBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">1</span>
+          <button data-tab="functions"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i
+                class="fa-solid fa-champagne-glasses w-4 text-center"></i><span>Occasional Functions</span></span>
+            <span id="drawerOpenFnBadge"
+              class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">1</span>
           </button>
-          <button data-tab="assets" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-boxes-stacked w-4 text-center"></i><span>Assets Register</span></span>
+          <button data-tab="assets"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i
+                class="fa-solid fa-boxes-stacked w-4 text-center"></i><span>Assets Register</span></span>
           </button>
-          <button data-tab="meetings" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-calendar-check w-4 text-center"></i><span>Meetings & Roll Call</span></span>
-            <span id="drawerUpcomingMeetingBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300">1</span>
+          <button data-tab="meetings"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i
+                class="fa-solid fa-calendar-check w-4 text-center"></i><span>Meetings & Roll Call</span></span>
+            <span id="drawerUpcomingMeetingBadge"
+              class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300">1</span>
           </button>
-          <button data-tab="members" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-users w-4 text-center"></i><span>Members & Queue</span></span>
+          <button data-tab="members"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-users w-4 text-center"></i><span>Members &
+                Queue</span></span>
           </button>
         </div>
       </div>
 
       <div>
-        <p class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">Integrations & Callbacks</p>
+        <p class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">Integrations & Callbacks
+        </p>
         <div class="space-y-0.5">
-          <button data-tab="callbacks" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-bolt w-4 text-center"></i><span>Callbacks & Simulator</span></span>
-            <span id="drawerCallbackCountBadge" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300">0</span>
+          <button data-tab="callbacks"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-bolt w-4 text-center"></i><span>Callbacks &
+                Simulator</span></span>
+            <span id="drawerCallbackCountBadge"
+              class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300">0</span>
           </button>
-          <button data-tab="integrations" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-plug-circle-bolt w-4 text-center"></i><span>Integrations Hub</span></span>
+          <button data-tab="integrations"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i
+                class="fa-solid fa-plug-circle-bolt w-4 text-center"></i><span>Integrations Hub</span></span>
           </button>
-          <button data-tab="esms" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-comment-sms w-4 text-center"></i><span>eSMS Outbox & DLR</span></span>
-            <span id="drawerSmsCountBadge" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300">0</span>
+          <button data-tab="esms"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-comment-sms w-4 text-center"></i><span>eSMS
+                Outbox & DLR</span></span>
+            <span id="drawerSmsCountBadge"
+              class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300">0</span>
           </button>
         </div>
       </div>
@@ -284,14 +381,20 @@
       <div>
         <p class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">Governance & Backend</p>
         <div class="space-y-0.5">
-          <button data-tab="permissions" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-shield w-4 text-center"></i><span>Admin Permissions</span></span>
+          <button data-tab="permissions"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-user-shield w-4 text-center"></i><span>Admin
+                Permissions</span></span>
           </button>
-          <button data-tab="settings" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-sliders w-4 text-center"></i><span>Cycle & Rule Matrix</span></span>
+          <button data-tab="settings"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-sliders w-4 text-center"></i><span>Cycle &
+                Rule Matrix</span></span>
           </button>
-          <button data-tab="reports" class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
-            <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-export w-4 text-center"></i><span>Reports & Backend Code</span></span>
+          <button data-tab="reports"
+            class="drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-export w-4 text-center"></i><span>Reports
+                & Backend Code</span></span>
           </button>
         </div>
       </div>
@@ -299,48 +402,66 @@
 
     <!-- Footer Controls -->
     <div class="p-3 border-t border-slate-700/50 space-y-2">
-      <button type="button" onclick="openQuickCallbackModal()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg transition">
+      <button type="button" onclick="openQuickCallbackModal()"
+        class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg transition">
         <i class="fa-solid fa-tower-broadcast"></i>
         <span>Fire Live Callback</span>
       </button>
       <div class="flex items-center gap-1.5">
-        <button id="resetDemoBtnDrawer" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-rose-300 bg-white/5 hover:bg-rose-500/15 border border-slate-700/60 transition flex items-center justify-center gap-1.5">
+        <button id="resetDemoBtnDrawer" type="button"
+          class="flex-1 py-1.5 px-2.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-rose-300 bg-white/5 hover:bg-rose-500/15 border border-slate-700/60 transition flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-rotate-left text-[10px]"></i><span>Reset Seed</span>
         </button>
-        <button type="button" onclick="handleSessionToggle()" class="py-1.5 px-2.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border border-slate-700/60 transition" title="Lock / Unlock Session">
+        <button type="button" onclick="handleSessionToggle()"
+          class="py-1.5 px-2.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border border-slate-700/60 transition"
+          title="Lock / Unlock Session">
           <i class="fa-solid fa-lock text-[10px]"></i>
         </button>
       </div>
-      <p class="text-[10px] text-center text-slate-500">ELATIA L2 OS • Developed by <span class="text-slate-300 font-semibold">J.OMU</span></p>
+      <p class="text-[10px] text-center text-slate-500">Chama 3D OS • Developed by <span
+          class="text-slate-300 font-semibold">Renson</span></p>
     </div>
   </aside>
 
   <!-- ===================================================================== -->
   <!-- TOP COMMAND HEADER                                                    -->
   <!-- ===================================================================== -->
-  <header class="fixed top-0 left-0 lg:left-[17rem] right-0 z-[30] h-14 px-3 sm:px-5 glass border-b border-slate-700/50 flex items-center justify-between gap-2">
+  <header
+    class="fixed top-0 left-0 lg:left-[17rem] right-0 z-[30] h-14 px-3 sm:px-5 glass border-b border-slate-700/50 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 min-w-0">
-      <button type="button" onclick="toggleMobileDrawer(true)" class="lg:hidden w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-slate-700/60 text-slate-200 flex items-center justify-center shrink-0" aria-label="Open menu">
+      <button type="button" onclick="toggleMobileDrawer(true)"
+        class="lg:hidden w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-slate-700/60 text-slate-200 flex items-center justify-center shrink-0"
+        aria-label="Open menu">
         <i class="fa-solid fa-bars text-sm"></i>
       </button>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h2 id="pageTitle" class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">3D Command View</h2>
-          <span id="headerChapterTag" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700/70">Main chapter</span>
+          <h2 id="pageTitle" class="text-sm sm:text-base font-extrabold text-white tracking-tight truncate">3D Command
+            View</h2>
+          <span id="headerChapterTag"
+            class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800/80 text-slate-300 border border-slate-700/70">Main
+            chapter</span>
         </div>
-        <p id="pageSubtitle" class="text-[11px] text-slate-400 truncate hidden sm:block">Orbit, click any 3D node to inspect, or trigger live M-Pesa & eSMS callbacks.</p>
+        <p id="pageSubtitle" class="text-[11px] text-slate-400 truncate hidden sm:block">Orbit, click any 3D node to
+          inspect, or trigger live M-Pesa & eSMS callbacks.</p>
       </div>
     </div>
 
     <!-- Global Instant Lookup Trigger -->
-    <button type="button" onclick="openLookupPalette()" class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-700/70 hover:border-cyan-500/40 text-xs text-slate-400 hover:text-slate-200 transition min-w-[210px] lg:min-w-[270px] justify-between">
-      <span class="flex items-center gap-2 truncate"><i class="fa-solid fa-magnifying-glass text-cyan-400"></i><span>Lookup member, ref, asset, callback...</span></span>
-      <kbd class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Ctrl+K</kbd>
+    <button type="button" onclick="openLookupPalette()"
+      class="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-700/70 hover:border-cyan-500/40 text-xs text-slate-400 hover:text-slate-200 transition min-w-[210px] lg:min-w-[270px] justify-between">
+      <span class="flex items-center gap-2 truncate"><i
+          class="fa-solid fa-magnifying-glass text-cyan-400"></i><span>Lookup member, ref, asset,
+          callback...</span></span>
+      <kbd
+        class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Ctrl+K</kbd>
     </button>
 
     <!-- Right Controls -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <button type="button" onclick="openLookupPalette()" class="md:hidden w-9 h-9 rounded-xl bg-slate-800/80 border border-slate-700/70 text-cyan-300 flex items-center justify-center" title="Global Lookup">
+      <button type="button" onclick="openLookupPalette()"
+        class="md:hidden w-9 h-9 rounded-xl bg-slate-800/80 border border-slate-700/70 text-cyan-300 flex items-center justify-center"
+        title="Global Lookup">
         <i class="fa-solid fa-magnifying-glass text-xs"></i>
       </button>
 
@@ -349,12 +470,6 @@
         <span id="liveClockDate" class="text-[10px] text-slate-400">Loading...</span>
       </div>
 
-      <button type="button" onclick="manualCloudSync()" title="Sync Cloud & Fire Realtime Callback" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="syncStatusText" class="hidden sm:inline">Synced</span>
-        <i id="syncSpinIcon" class="fa-solid fa-arrows-rotate text-[10px]"></i>
-      </button>
-
       <div id="pagePrimaryAction" class="flex items-center gap-1.5"></div>
     </div>
   </header>
@@ -362,7 +477,8 @@
   <!-- ===================================================================== -->
   <!-- MAIN WORKSPACE OVERLAY (Transparent on 3D Command, Glass Desk otherwise) -->
   <!-- ===================================================================== -->
-  <main id="workspaceOverlay" class="fixed top-14 left-0 lg:left-[17rem] right-0 bottom-14 lg:bottom-0 z-[10] pointer-events-none flex flex-col overflow-hidden">
+  <main id="workspaceOverlay"
+    class="fixed top-14 left-0 lg:left-[17rem] right-0 bottom-14 lg:bottom-0 z-[10] pointer-events-none flex flex-col overflow-hidden">
     <!-- Dynamic View Container -->
     <div id="viewContainer" class="flex-1 overflow-y-auto scroll-thin p-3 sm:p-5 pointer-events-none"></div>
   </main>
@@ -370,25 +486,39 @@
   <!-- ===================================================================== -->
   <!-- 3D CAMERA PRESET DOCK (Always visible on bottom center)               -->
   <!-- ===================================================================== -->
-  <div id="cameraDock" class="fixed bottom-16 lg:bottom-4 left-1/2 lg:left-[calc(50%+8.5rem)] -translate-x-1/2 z-[22] max-w-[calc(100vw-1.5rem)] overflow-x-auto no-scrollbar">
+  <div id="cameraDock"
+    class="fixed bottom-16 lg:bottom-4 left-1/2 lg:left-[calc(50%+8.5rem)] -translate-x-1/2 z-[22] max-w-[calc(100vw-1.5rem)] overflow-x-auto no-scrollbar">
     <div class="glass-strong px-2 py-1.5 rounded-2xl border border-slate-700/70 flex items-center gap-1 shadow-2xl">
-      <button type="button" data-cam="overview" onclick="flyCameraPreset('overview')" class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-500/30 whitespace-nowrap transition flex items-center gap-1.5">
+      <button type="button" data-cam="overview" onclick="flyCameraPreset('overview')"
+        class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-500/30 whitespace-nowrap transition flex items-center gap-1.5">
         <i class="fa-solid fa-globe text-[10px]"></i><span>Overview</span>
       </button>
-      <button type="button" data-cam="rotation" onclick="flyCameraPreset('rotation')" class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Rotation</button>
-      <button type="button" data-cam="vault" onclick="flyCameraPreset('vault')" class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Vault</button>
-      <button type="button" data-cam="assets" onclick="flyCameraPreset('assets')" class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Assets</button>
-      <button type="button" data-cam="functions" onclick="flyCameraPreset('functions')" class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Functions</button>
-      <button type="button" data-cam="gateways" onclick="flyCameraPreset('gateways')" class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Gateways</button>
-      <button type="button" data-cam="top" onclick="flyCameraPreset('top')" class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Top</button>
+      <button type="button" data-cam="rotation" onclick="flyCameraPreset('rotation')"
+        class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Rotation</button>
+      <button type="button" data-cam="vault" onclick="flyCameraPreset('vault')"
+        class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Vault</button>
+      <button type="button" data-cam="assets" onclick="flyCameraPreset('assets')"
+        class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Assets</button>
+      <button type="button" data-cam="functions" onclick="flyCameraPreset('functions')"
+        class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Functions</button>
+      <button type="button" data-cam="gateways" onclick="flyCameraPreset('gateways')"
+        class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Gateways</button>
+      <button type="button" data-cam="top" onclick="flyCameraPreset('top')"
+        class="cam-preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition">Top</button>
       <span class="w-px h-5 bg-slate-700/80 mx-0.5 shrink-0"></span>
-      <button id="toggleAutoOrbitBtn" type="button" onclick="toggleAutoOrbit()" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition" title="Toggle Auto-Orbit">
+      <button id="toggleAutoOrbitBtn" type="button" onclick="toggleAutoOrbit()"
+        class="px-2 py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:bg-white/10 whitespace-nowrap transition"
+        title="Toggle Auto-Orbit">
         <i class="fa-solid fa-rotate"></i>
       </button>
-      <button id="toggleLabelsBtn" type="button" onclick="toggleSceneLabels()" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 whitespace-nowrap transition" title="Toggle 3D Labels">
+      <button id="toggleLabelsBtn" type="button" onclick="toggleSceneLabels()"
+        class="px-2 py-1.5 rounded-xl text-[11px] font-semibold text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 whitespace-nowrap transition"
+        title="Toggle 3D Labels">
         <i class="fa-solid fa-tags"></i>
       </button>
-      <button id="toggleMaximize3DBtn" type="button" onclick="toggleMaximize3D()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-200 bg-white/10 hover:bg-white/20 whitespace-nowrap transition flex items-center gap-1" title="Show/Hide Panel Overlays">
+      <button id="toggleMaximize3DBtn" type="button" onclick="toggleMaximize3D()"
+        class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-200 bg-white/10 hover:bg-white/20 whitespace-nowrap transition flex items-center gap-1"
+        title="Show/Hide Panel Overlays">
         <i class="fa-solid fa-expand text-[10px]"></i><span class="hidden sm:inline">3D Only</span>
       </button>
     </div>
@@ -397,13 +527,16 @@
   <!-- ===================================================================== -->
   <!-- RIGHT SLIDE-OVER 3D OBJECT INSPECTOR DRAWER                           -->
   <!-- ===================================================================== -->
-  <aside id="inspectorDrawer" class="fixed top-14 right-0 bottom-14 lg:bottom-0 z-[32] w-full sm:w-[370px] glass-strong border-l border-slate-700/60 transform translate-x-full transition-transform duration-200 ease-out flex flex-col shadow-2xl">
+  <aside id="inspectorDrawer"
+    class="fixed top-14 right-0 bottom-14 lg:bottom-0 z-[32] w-full sm:w-[370px] glass-strong border-l border-slate-700/60 transform translate-x-full transition-transform duration-200 ease-out flex flex-col shadow-2xl">
     <div class="px-4 py-3 border-b border-slate-700/60 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <span id="inspectorTypeBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300">Node</span>
+        <span id="inspectorTypeBadge"
+          class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300">Node</span>
         <h3 id="inspectorTitle" class="text-sm font-extrabold text-white truncate">Inspector</h3>
       </div>
-      <button type="button" onclick="closeInspector()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center">
+      <button type="button" onclick="closeInspector()"
+        class="w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -413,14 +546,20 @@
   <!-- ===================================================================== -->
   <!-- GLOBAL LOOKUP COMMAND PALETTE (Ctrl+K)                                -->
   <!-- ===================================================================== -->
-  <div id="lookupPaletteModal" class="fixed inset-0 z-[60] hidden items-start justify-center pt-14 sm:pt-20 px-3 bg-black/70 backdrop-blur-sm">
-    <div class="glass-strong rounded-2xl border border-cyan-500/30 shadow-2xl max-w-2xl w-full overflow-hidden cyan-glow animate-fade-up">
+  <div id="lookupPaletteModal"
+    class="fixed inset-0 z-[60] hidden items-start justify-center pt-14 sm:pt-20 px-3 bg-black/70 backdrop-blur-sm">
+    <div
+      class="glass-strong rounded-2xl border border-cyan-500/30 shadow-2xl max-w-2xl w-full overflow-hidden cyan-glow animate-fade-up">
       <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-700/60">
         <i class="fa-solid fa-magnifying-glass text-cyan-400 text-sm"></i>
-        <input id="paletteSearchInput" type="text" autocomplete="off" placeholder="Search members, phones, M-Pesa refs, assets, functions, meetings, callbacks..." class="flex-1 bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" />
-        <kbd class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">ESC</kbd>
+        <input id="paletteSearchInput" type="text" autocomplete="off"
+          placeholder="Search members, phones, M-Pesa refs, assets, functions, meetings, callbacks..."
+          class="flex-1 bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" />
+        <kbd
+          class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">ESC</kbd>
       </div>
-      <div id="paletteFilterChips" class="px-4 py-2 border-b border-slate-700/40 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      <div id="paletteFilterChips"
+        class="px-4 py-2 border-b border-slate-700/40 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
       <div id="paletteResults" class="max-h-[55vh] overflow-y-auto scroll-thin divide-y divide-slate-800/80 p-2"></div>
       <div class="px-4 py-2 border-t border-slate-700/50 flex items-center justify-between text-[11px] text-slate-400">
         <span>Click a result to fly the 3D camera & open its inspector</span>
@@ -432,11 +571,14 @@
   <!-- ===================================================================== -->
   <!-- ACTION / FORM MODAL                                                   -->
   <!-- ===================================================================== -->
-  <div id="actionModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-    <div class="glass-strong rounded-2xl shadow-2xl border border-slate-700/70 max-w-xl w-full p-5 sm:p-6 my-6 animate-fade-up">
+  <div id="actionModal"
+    class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <div
+      class="glass-strong rounded-2xl shadow-2xl border border-slate-700/70 max-w-xl w-full p-5 sm:p-6 my-6 animate-fade-up">
       <div class="flex items-center justify-between pb-3.5 border-b border-slate-700/60 mb-4">
         <h3 id="modalTitle" class="text-base font-extrabold text-white">Action</h3>
-        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition">
+        <button id="closeModalBtn" type="button"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -447,13 +589,16 @@
   <!-- ===================================================================== -->
   <!-- CONFIRMATION MODAL                                                    -->
   <!-- ===================================================================== -->
-  <div id="confirmModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div id="confirmModal"
+    class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="glass-strong rounded-2xl shadow-2xl border border-slate-700/80 max-w-md w-full p-6 animate-fade-up">
       <h3 id="confirmTitle" class="text-base font-extrabold text-white mb-2">Confirm Action</h3>
       <p id="confirmMessage" class="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed"></p>
       <div class="flex justify-end gap-2">
-        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Cancel</button>
-        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition">Confirm</button>
+        <button id="confirmCancelBtn" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Cancel</button>
+        <button id="confirmOkBtn" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition">Confirm</button>
       </div>
     </div>
   </div>
@@ -461,20 +606,27 @@
   <!-- ===================================================================== -->
   <!-- MOBILE BOTTOM NAVIGATION BAR                                          -->
   <!-- ===================================================================== -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-[31] glass-strong border-t border-slate-700/60 px-1 pt-1 pb-safe grid grid-cols-5 gap-0.5" aria-label="Mobile Quick Navigation">
-    <button data-tab="command3d" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+  <nav
+    class="lg:hidden fixed bottom-0 inset-x-0 z-[31] glass-strong border-t border-slate-700/60 px-1 pt-1 pb-safe grid grid-cols-5 gap-0.5"
+    aria-label="Mobile Quick Navigation">
+    <button data-tab="command3d"
+      class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
       <i class="fa-solid fa-cube text-sm mb-0.5"></i><span>3D</span>
     </button>
-    <button data-tab="lookup" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+    <button data-tab="lookup"
+      class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
       <i class="fa-solid fa-magnifying-glass text-sm mb-0.5"></i><span>Lookup</span>
     </button>
-    <button data-tab="rotation" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+    <button data-tab="rotation"
+      class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
       <i class="fa-solid fa-arrows-rotate text-sm mb-0.5"></i><span>Rotation</span>
     </button>
-    <button data-tab="callbacks" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+    <button data-tab="callbacks"
+      class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
       <i class="fa-solid fa-bolt text-sm mb-0.5"></i><span>Callbacks</span>
     </button>
-    <button type="button" onclick="toggleMobileDrawer(true)" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-400 hover:text-white transition">
+    <button type="button" onclick="toggleMobileDrawer(true)"
+      class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-400 hover:text-white transition">
       <i class="fa-solid fa-bars text-sm mb-0.5"></i><span>Menu</span>
     </button>
   </nav>
@@ -490,6 +642,7 @@
     const CLOUD_CACHE_KEY_V2 = 'chama_3d_command_cache_v2';
     const CLOUD_CACHE_KEY_V1 = 'chama_command_cloud_cache_v1';
     const SUPABASE_CFG_KEY = 'chama_command_supabase_cfg_v1';
+    const SESSION_KEY = 'chama_3d_session_v1';
     const CHAPTERS = ['Main chapter', 'Ruiru & Membley chapter', 'CBD Executive chapter'];
     const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -560,7 +713,7 @@
           dbWebhookUrl: 'https://api.barakachama.co.ke/webhooks/supabase/realtime',
           realtimeChannel: 'chama-baraka-main',
           lastPingAt: '2026-12-18 19:05:40',
-          status: 'Demo Cloud Synced',
+          status: 'Connected',
         },
         webhook: {
           enabled: true,
@@ -589,6 +742,11 @@
           lastSyncedAt: new Date().toISOString(),
           signedInUser: 'Admin002 (admin002@gmail.com)',
           activeActorRole: 'Admin002 (Treasurer)',
+          adminEmail: 'admin002@gmail.com',
+          adminPin: 'admin123',
+          equityPaybill: '247247',
+          equityAccount: '012018493021',
+          equityAccountName: 'Baraka Umoja Chama',
           esmsSenderId: 'BARAKA_CHAMA',
           esmsEndpoint: 'https://api.africastalking.com/version1/messaging',
         },
@@ -613,14 +771,14 @@
           year: 2026,
         },
         members: [
-          { id: 'm1', fullName: 'Wanjiku Njoroge', phone: '0712 345 678', role: 'Treasurer', payoutOrder: 1, status: 'Active' },
-          { id: 'm2', fullName: 'Brian Ochieng', phone: '0722 891 045', role: 'Chairperson', payoutOrder: 2, status: 'Active' },
-          { id: 'm3', fullName: 'Faith Mutua', phone: '0733 410 922', role: 'Secretary', payoutOrder: 3, status: 'Active' },
-          { id: 'm4', fullName: 'David Kamau', phone: '0701 556 789', role: 'Member', payoutOrder: 4, status: 'Active' },
-          { id: 'm5', fullName: 'Amina Hassan', phone: '0718 902 311', role: 'Member', payoutOrder: 5, status: 'Active' },
-          { id: 'm6', fullName: 'Peter Kiprop', phone: '0725 674 120', role: 'Member', payoutOrder: 6, status: 'Active' },
-          { id: 'm7', fullName: 'Mercy Chebet', phone: '0790 234 876', role: 'Member', payoutOrder: 7, status: 'Active' },
-          { id: 'm8', fullName: 'Samuel Mwangi', phone: '0711 498 302', role: 'Member', payoutOrder: 8, status: 'Active' },
+          { id: 'm1', fullName: 'Wanjiku Njoroge', phone: '0712 345 678', role: 'Treasurer', payoutOrder: 1, status: 'Active', pin: '1234' },
+          { id: 'm2', fullName: 'Brian Ochieng', phone: '0722 891 045', role: 'Chairperson', payoutOrder: 2, status: 'Active', pin: '1234' },
+          { id: 'm3', fullName: 'Faith Mutua', phone: '0733 410 922', role: 'Secretary', payoutOrder: 3, status: 'Active', pin: '1234' },
+          { id: 'm4', fullName: 'David Kamau', phone: '0701 556 789', role: 'Member', payoutOrder: 4, status: 'Active', pin: '1234' },
+          { id: 'm5', fullName: 'Amina Hassan', phone: '0718 902 311', role: 'Member', payoutOrder: 5, status: 'Active', pin: '1234' },
+          { id: 'm6', fullName: 'Peter Kiprop', phone: '0725 674 120', role: 'Member', payoutOrder: 6, status: 'Active', pin: '1234' },
+          { id: 'm7', fullName: 'Mercy Chebet', phone: '0790 234 876', role: 'Member', payoutOrder: 7, status: 'Active', pin: '1234' },
+          { id: 'm8', fullName: 'Samuel Mwangi', phone: '0711 498 302', role: 'Member', payoutOrder: 8, status: 'Active', pin: '1234' },
         ],
         monthlyContributions: [
           { id: 'mc1', round: 1, memberId: 'm1', amountPaid: 5000, penalty: 0, mpesaRef: 'QJ14K8M2P9', paidAt: '2026-10-04', channel: 'M-Pesa STK' },
@@ -725,6 +883,8 @@
             scheduledDate: '2026-12-20', scheduledTime: '14:00',
             venue: 'Ruiru Town — Executive Boardroom & Zoom',
             agenda: 'Verify Round 3 pot disbursement, review Faith Mutua wedding drive, and inspect Kamakis plot title status.',
+            minutes: 'Pending recording at AGM. Key items queued: Equity Paybill reconciliation (247247) and 2027 cycle rate review.',
+            prevMinutesRemarks: 'Round 2 payout (KES 40,000) to Brian Ochieng confirmed complete. Bereavement Welfare drive fully settled and handed over to Amina Hassan family.',
             status: 'Upcoming', attendeeIds: ['m1', 'm2', 'm3', 'm4', 'm5'],
           },
           {
@@ -732,6 +892,8 @@
             scheduledDate: '2026-11-15', scheduledTime: '15:30',
             venue: 'Kamakis Highway Lounge',
             agenda: 'Closed Round 2 pot (KES 40,000) to Brian Ochieng and approved Bereavement Welfare drive.',
+            minutes: '1. Meeting opened at 15:40 by Chairperson Brian Ochieng.\n2. Treasurer confirmed 8/8 members paid Round 2 (KES 40,000 + KES 500 penalty).\n3. Members unanimously approved KES 2,000/member Bereavement Welfare drive for Amina Hassan.\n4. Resolved to route all future contributions through Equity Bank Paybill 247247.',
+            prevMinutesRemarks: 'All October Round 1 action items closed. Banquet chairs rental income of KES 34,200 banked into MMF reserve.',
             status: 'Completed', attendeeIds: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'],
           },
         ],
@@ -949,6 +1111,29 @@
     let supabaseClient = null;
     let isLiveSupabase = false;
     let isSignedOutView = false;
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveSession(sess) {
+      if (sess) localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+      else localStorage.removeItem(SESSION_KEY);
+    }
+
+    let currentSession = loadSession();
+
+    function isAdmin() {
+      return Boolean(currentSession && currentSession.role === 'admin');
+    }
+
+    const ADMIN_ONLY_TABS = new Set(['callbacks', 'integrations', 'permissions', 'settings', 'reports', 'members']);
+    const MEMBER_ALLOWED_TABS = new Set(['command3d', 'lookup', 'rotation', 'functions', 'assets', 'meetings', 'esms']);
 
     const uiState = {
       activeTab: 'command3d',
@@ -1177,8 +1362,8 @@
     function updateSyncLabels() {
       const drawerText = document.getElementById('drawerCloudText');
       const syncText = document.getElementById('syncStatusText');
-      if (drawerText) drawerText.textContent = isLiveSupabase ? 'Live' : 'Demo';
-      if (syncText) syncText.textContent = isLiveSupabase ? 'Live Cloud' : 'Synced';
+      if (drawerText) drawerText.textContent = '';
+      if (syncText) syncText.textContent = '';
     }
 
     /* ======================================================================
@@ -1231,12 +1416,12 @@
         resultCode !== 0 || httpStatus >= 400
           ? 0xf43f5e
           : gateway === 'daraja'
-          ? 0x10b981
-          : gateway === 'esms'
-          ? 0x06b6d4
-          : gateway === 'supabase'
-          ? 0x3b82f6
-          : 0xa855f7;
+            ? 0x10b981
+            : gateway === 'esms'
+              ? 0x06b6d4
+              : gateway === 'supabase'
+                ? 0x3b82f6
+                : 0xa855f7;
 
       if (window.chamaScene) {
         window.chamaScene.fireBeam(gwNodeId, beamTo, beamColor);
@@ -1255,8 +1440,8 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-Chama-Event': eventType, 'X-Chama-Signature': cb.signature },
             body: JSON.stringify(cb),
-          }).catch(() => {});
-        } catch (_) {}
+          }).catch(() => { });
+        } catch (_) { }
       }
       updateNavigationStyles();
       return cb;
@@ -1384,15 +1569,15 @@
                 ResultDesc: resultDesc,
                 ...(Number(outcomeCode) === 0
                   ? {
-                      CallbackMetadata: {
-                        Item: [
-                          { Name: 'Amount', Value: amt },
-                          { Name: 'MpesaReceiptNumber', Value: mpesaRef },
-                          { Name: 'TransactionDate', Value: Number(nowStamp().replace(/\D/g, '')) },
-                          { Name: 'PhoneNumber', Value: Number(msisdn) },
-                        ],
-                      },
-                    }
+                    CallbackMetadata: {
+                      Item: [
+                        { Name: 'Amount', Value: amt },
+                        { Name: 'MpesaReceiptNumber', Value: mpesaRef },
+                        { Name: 'TransactionDate', Value: Number(nowStamp().replace(/\D/g, '')) },
+                        { Name: 'PhoneNumber', Value: Number(msisdn) },
+                      ],
+                    },
+                  }
                   : {}),
               },
             },
@@ -2986,12 +3171,19 @@
     }
 
     function handleSessionToggle() {
-      isSignedOutView = !isSignedOutView;
-      showToast(isSignedOutView ? 'Session locked.' : 'Welcome back, Admin002.');
+      currentSession = null;
+      saveSession(null);
+      isSignedOutView = false;
+      showToast('Signed out.');
       renderApp();
     }
 
     function switchTab(tab) {
+      if (!currentSession) return;
+      if (!isAdmin() && !MEMBER_ALLOWED_TABS.has(tab)) {
+        showToast('Access restricted to Admin.', 'error');
+        return;
+      }
       if (isSignedOutView) isSignedOutView = false;
       uiState.activeTab = tab;
       uiState.maximize3D = false;
@@ -3002,8 +3194,9 @@
     }
 
     function updateNavigationStyles() {
+      const admin = isAdmin();
       document.getElementById('drawerChapterLabel').textContent = cloudData.meta.chapter || 'Main chapter';
-      document.getElementById('headerChapterTag').textContent = cloudData.meta.chapter || 'Main chapter';
+      document.getElementById('headerChapterTag').textContent = admin ? `${cloudData.meta.chapter || 'Main chapter'} • ADMIN` : `${currentSession?.name || 'Member'} • MEMBER`;
       document.getElementById('drawerRoundBadge').textContent = `R${cloudData.cycle.currentRound}`;
       document.getElementById('drawerOpenFnBadge').textContent = String(cloudData.occasionalFunctions.filter((f) => f.status === 'Open').length);
       document.getElementById('drawerUpcomingMeetingBadge').textContent = String(cloudData.meetings.filter((m) => m.status === 'Upcoming').length);
@@ -3011,17 +3204,27 @@
       document.getElementById('drawerSmsCountBadge').textContent = String(cloudData.esmsOutbox.length);
 
       document.querySelectorAll('.drawer-nav-btn').forEach((btn) => {
-        const active = btn.dataset.tab === uiState.activeTab;
+        const tab = btn.dataset.tab;
+        const allowed = admin || MEMBER_ALLOWED_TABS.has(tab);
+        btn.style.display = allowed ? '' : 'none';
+        const active = tab === uiState.activeTab;
         btn.className = active
           ? 'drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-bold transition bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
           : 'drawer-nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition text-slate-300 hover:bg-white/5 hover:text-white';
       });
       document.querySelectorAll('.bottom-nav-btn').forEach((btn) => {
-        const active = btn.dataset.tab === uiState.activeTab;
+        const tab = btn.dataset.tab;
+        const allowed = admin || MEMBER_ALLOWED_TABS.has(tab);
+        btn.style.display = allowed ? '' : 'none';
+        const active = tab === uiState.activeTab;
         btn.className = active
           ? 'bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition text-cyan-300 bg-cyan-500/15'
           : 'bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition text-slate-400 hover:text-white';
       });
+      const resetBtn = document.getElementById('resetDemoBtnDrawer');
+      if (resetBtn) resetBtn.style.display = admin ? '' : 'none';
+      const quickCbBtn = document.querySelector('button[onclick="openQuickCallbackModal()"]');
+      if (quickCbBtn) quickCbBtn.style.display = admin ? '' : 'none';
       updateSyncLabels();
     }
 
@@ -3096,24 +3299,40 @@
         return;
       }
 
+      if (!currentSession) {
+        titleEl.textContent = 'Sign In Required';
+        subEl.textContent = 'Admin & Member/Staff access portal.';
+        vc.innerHTML = renderLoginPortal();
+        return;
+      }
+
+      if (!isAdmin() && !MEMBER_ALLOWED_TABS.has(uiState.activeTab)) {
+        uiState.activeTab = 'command3d';
+      }
+
       if (isSignedOutView) {
         titleEl.textContent = 'Session Locked';
-        subEl.textContent = 'Admin002 locked workspace.';
+        subEl.textContent = 'Workspace locked.';
         vc.innerHTML = `
           <div class="pointer-events-auto max-w-md mx-auto mt-16 glass-strong rounded-2xl p-7 text-center border border-slate-700/70">
             <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center mx-auto mb-4 text-2xl"><i class="fa-solid fa-shield-halved"></i></div>
-            <h3 class="text-lg font-extrabold text-white">Admin002 Locked</h3>
+            <h3 class="text-lg font-extrabold text-white">Session Locked</h3>
             <p class="text-xs text-slate-400 mt-1 mb-5">3D Chama Command Center for <strong>${escapeHTML(cloudData.meta.chapter)}</strong> is safely paused.</p>
-            <button type="button" onclick="handleSessionToggle()" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Unlock & Resume</button>
+            <button type="button" onclick="handleSessionToggle()" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Sign In Again</button>
           </div>`;
         return;
       }
 
+      const admin = isAdmin();
       switch (uiState.activeTab) {
         case 'command3d':
-          titleEl.textContent = '3D Command View';
-          subEl.textContent = 'Orbit, click any 3D node to inspect, or trigger live M-Pesa & eSMS callbacks.';
-          primaryEl.innerHTML = `<button type="button" onclick="openQuickCallbackModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-bolt"></i><span class="hidden sm:inline">STK Callback</span></button>`;
+          titleEl.textContent = admin ? '3D Command View (Admin)' : 'My Chama 3D View';
+          subEl.textContent = admin
+            ? 'Orbit, click any 3D node to inspect, or trigger live M-Pesa & eSMS callbacks.'
+            : `Welcome, ${currentSession.name}. View Equity Paybill (${cloudData.meta.equityPaybill || '247247'}), your queue & meeting minutes.`;
+          if (admin) {
+            primaryEl.innerHTML = `<button type="button" onclick="openBulkSmsModal()" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-bullhorn"></i><span class="hidden sm:inline">Bulk eSMS</span></button>`;
+          }
           vc.innerHTML = renderCommand3DHUD();
           break;
         case 'lookup':
@@ -3123,31 +3342,43 @@
           break;
         case 'rotation':
           titleEl.textContent = 'Monthly Rotation';
-          subEl.textContent = 'Merry-go-round checklist, M-Pesa STK Push, and B2C pot disbursements.';
-          primaryEl.innerHTML = `<button type="button" onclick="openDisbursePotModal(${uiState.selectedRound})" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-paper-plane"></i><span class="hidden sm:inline">Disburse Pot</span></button>`;
+          subEl.textContent = admin
+            ? 'Merry-go-round checklist, M-Pesa STK Push, and B2C pot disbursements.'
+            : `Pay via Equity Bank Paybill ${cloudData.meta.equityPaybill || '247247'} • Acc: ${cloudData.meta.equityAccount || '012018493021'}.`;
+          if (admin) {
+            primaryEl.innerHTML = `<button type="button" onclick="openDisbursePotModal(${uiState.selectedRound})" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-paper-plane"></i><span class="hidden sm:inline">Disburse Pot</span></button>`;
+          }
           vc.innerHTML = wrapDesk(renderRotationView());
           break;
         case 'functions':
           titleEl.textContent = 'Occasional Functions';
-          subEl.textContent = 'Weddings, welfare, bereavement, and emergency drives with live callbacks.';
-          primaryEl.innerHTML = `<button type="button" onclick="openCreateFunctionModal()" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-plus"></i><span class="hidden sm:inline">New Drive</span></button>`;
+          subEl.textContent = 'Weddings, welfare, bereavement, and emergency drives.';
+          if (admin) {
+            primaryEl.innerHTML = `<button type="button" onclick="openCreateFunctionModal()" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-plus"></i><span class="hidden sm:inline">New Drive</span></button>`;
+          }
           vc.innerHTML = wrapDesk(renderFunctionsView());
           break;
         case 'assets':
           titleEl.textContent = 'Chama Assets Register';
           subEl.textContent = 'Equipment, land/plots, MMF reserve yield, and custodian tracking.';
-          primaryEl.innerHTML = `<button type="button" onclick="openAssetModal()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-plus"></i><span class="hidden sm:inline">Add Asset</span></button>`;
+          if (admin) {
+            primaryEl.innerHTML = `<button type="button" onclick="openAssetModal()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-plus"></i><span class="hidden sm:inline">Add Asset</span></button>`;
+          }
           vc.innerHTML = wrapDesk(renderAssetsView());
           break;
         case 'meetings':
-          titleEl.textContent = 'Meetings & Roll Call';
-          subEl.textContent = 'Schedule meetings and monitor real-time member attendance.';
-          primaryEl.innerHTML = `<button type="button" onclick="openMeetingModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-calendar-plus"></i><span class="hidden sm:inline">Schedule</span></button>`;
+          titleEl.textContent = admin ? 'Meetings, Minutes & Roll Call' : 'Meetings & Minutes';
+          subEl.textContent = admin
+            ? 'Record minutes, venue, agenda, and remarks on previous minutes progress.'
+            : 'View scheduled meetings, venues, agendas, minutes & follow-up remarks.';
+          if (admin) {
+            primaryEl.innerHTML = `<button type="button" onclick="openMeetingModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-calendar-plus"></i><span class="hidden sm:inline">Schedule</span></button>`;
+          }
           vc.innerHTML = wrapDesk(renderMeetingsView());
           break;
         case 'members':
-          titleEl.textContent = 'Members & Queue';
-          subEl.textContent = 'Directory, officials, and merry-go-round payout turn ordering.';
+          titleEl.textContent = 'Members & Staff (Admin)';
+          subEl.textContent = 'Add, edit, suspend, activate, or delete members & manage payout queue.';
           primaryEl.innerHTML = `<button type="button" onclick="openMemberModal()" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-user-plus"></i><span class="hidden sm:inline">Add Member</span></button>`;
           vc.innerHTML = wrapDesk(renderMembersView());
           break;
@@ -3159,13 +3390,17 @@
           break;
         case 'integrations':
           titleEl.textContent = 'Integrations Hub';
-          subEl.textContent = 'Configure M-Pesa Daraja, eSMS / Africa\'s Talking, Supabase Cloud & Custom Webhooks.';
+          subEl.textContent = 'Configure Equity Paybill, M-Pesa Daraja, eSMS / Africa\'s Talking, Supabase Cloud & Webhooks.';
           vc.innerHTML = wrapDesk(renderIntegrationsView());
           break;
         case 'esms':
-          titleEl.textContent = 'eSMS Outbox & DLR';
-          subEl.textContent = 'Automated SMS receipts with live delivery report (DLR) callback statuses.';
-          primaryEl.innerHTML = `<button type="button" onclick="openManualEsmsModal()" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-paper-plane"></i><span class="hidden sm:inline">Send Alert</span></button>`;
+          titleEl.textContent = admin ? 'eSMS Outbox & Bulk Updates' : 'My eSMS Notifications';
+          subEl.textContent = admin
+            ? 'Send custom bulk eSMS updates to all members or selected members, and view DLR logs.'
+            : 'Payment receipts and Chama update messages sent to you.';
+          if (admin) {
+            primaryEl.innerHTML = `<button type="button" onclick="openBulkSmsModal()" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold flex items-center gap-1.5"><i class="fa-solid fa-bullhorn"></i><span class="hidden sm:inline">Bulk eSMS</span></button>`;
+          }
           vc.innerHTML = wrapDesk(renderEsmsView());
           break;
         case 'permissions':
@@ -3634,16 +3869,16 @@
               <label class="text-[11px] font-bold uppercase text-slate-400">Round</label>
               <select onchange="uiState.selectedRound=Number(this.value);renderApp()" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white">
                 ${sorted.map((_, i) => {
-                  const rn = i + 1;
-                  const rec = getRoundRecipient(rn);
-                  return `<option value="${rn}" ${rn === r ? 'selected' : ''}>Round ${rn} (${getRoundLabel(rn)}) — ${rec ? escapeHTML(rec.fullName) : ''}</option>`;
-                }).join('')}
+        const rn = i + 1;
+        const rec = getRoundRecipient(rn);
+        return `<option value="${rn}" ${rn === r ? 'selected' : ''}>Round ${rn} (${getRoundLabel(rn)}) — ${rec ? escapeHTML(rec.fullName) : ''}</option>`;
+      }).join('')}
               </select>
               <span class="text-xs text-slate-400">Collected <strong class="text-emerald-400">${formatKES(stats.collectedPrincipal)}</strong> / ${formatKES(stats.expectedTotal)} (${stats.paidCount}/${stats.totalMembers})</span>
             </div>
             ${stats.payout
-              ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Disbursed ${formatKES(stats.payout.amountDisbursed)} (${escapeHTML(stats.payout.mpesaRef)})</span>`
-              : `<button type="button" onclick="openDisbursePotModal(${r})" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold"><i class="fa-solid fa-paper-plane mr-1.5"></i>Disburse Pot to ${recip ? escapeHTML(recip.fullName.split(' ')[0]) : 'Recipient'}</button>`}
+          ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Disbursed ${formatKES(stats.payout.amountDisbursed)} (${escapeHTML(stats.payout.mpesaRef)})</span>`
+          : `<button type="button" onclick="openDisbursePotModal(${r})" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold"><i class="fa-solid fa-paper-plane mr-1.5"></i>Disburse Pot to ${recip ? escapeHTML(recip.fullName.split(' ')[0]) : 'Recipient'}</button>`}
           </div>
 
           <div class="overflow-x-auto rounded-xl border border-slate-700/60">
@@ -3659,11 +3894,11 @@
               </thead>
               <tbody class="divide-y divide-slate-800/80">
                 ${sorted.map((m) => {
-                  const rec = cloudData.monthlyContributions.find((c) => c.round === r && c.memberId === m.id);
-                  const isPaid = rec && rec.amountPaid >= cloudData.cycle.monthlyAmount;
-                  const bal = Math.max(0, cloudData.cycle.monthlyAmount - Number(rec?.amountPaid || 0));
-                  const isRecip = recip && recip.id === m.id;
-                  return `
+            const rec = cloudData.monthlyContributions.find((c) => c.round === r && c.memberId === m.id);
+            const isPaid = rec && rec.amountPaid >= cloudData.cycle.monthlyAmount;
+            const bal = Math.max(0, cloudData.cycle.monthlyAmount - Number(rec?.amountPaid || 0));
+            const isRecip = recip && recip.id === m.id;
+            return `
                     <tr class="hover:bg-white/5">
                       <td class="py-3 px-4">
                         <button type="button" onclick="focus3DNode('member_${m.id}')" class="font-bold text-white hover:text-cyan-300 flex items-center gap-1.5">
@@ -3680,7 +3915,7 @@
                         <button type="button" onclick="openLogMonthlyPaymentModal('${m.id}', ${r})" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-[11px] border border-slate-600">${isPaid ? 'Edit' : 'Log'}</button>
                       </td>
                     </tr>`;
-                }).join('')}
+          }).join('')}
               </tbody>
             </table>
           </div>
@@ -3702,9 +3937,9 @@
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             ${fns.map((fn) => {
-              const cSum = fn.contributions.reduce((s, c) => s + Number(c.amountPaid || 0), 0);
-              const sel = fn.id === activeFn.id;
-              return `
+        const cSum = fn.contributions.reduce((s, c) => s + Number(c.amountPaid || 0), 0);
+        const sel = fn.id === activeFn.id;
+        return `
                 <button type="button" onclick="uiState.selectedFunctionId='${fn.id}';renderApp()" class="text-left p-4 rounded-xl border transition ${sel ? 'bg-amber-500/10 border-amber-500/50' : 'bg-slate-900/65 border-slate-700/60 hover:border-slate-500'}">
                   <div class="flex justify-between text-[10px] font-bold mb-1.5">
                     <span class="text-amber-300">${escapeHTML(fn.eventType)}</span>
@@ -3713,7 +3948,7 @@
                   <p class="text-sm font-extrabold text-white truncate">${escapeHTML(fn.title)}</p>
                   <p class="text-xs text-slate-400 mt-1">${formatKES(cSum)} / ${formatKES(fn.agreedAmount * sorted.length)}</p>
                 </button>`;
-            }).join('')}
+      }).join('')}
           </div>
 
           <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70 space-y-3">
@@ -3730,9 +3965,9 @@
             <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-amber-400" style="width:${pct}%"></div></div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
               ${sorted.map((m) => {
-                const c = activeFn.contributions.find((x) => x.memberId === m.id);
-                const bal = Math.max(0, activeFn.agreedAmount - Number(c?.amountPaid || 0));
-                return `
+        const c = activeFn.contributions.find((x) => x.memberId === m.id);
+        const bal = Math.max(0, activeFn.agreedAmount - Number(c?.amountPaid || 0));
+        return `
                   <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between gap-2 text-xs">
                     <div class="min-w-0">
                       <p class="font-bold text-white truncate">${escapeHTML(m.fullName)}</p>
@@ -3743,7 +3978,7 @@
                       <button type="button" onclick="openLogFunctionPaymentModal('${activeFn.id}','${m.id}')" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 font-bold text-[10px]">${c ? 'Edit' : 'Log'}</button>
                     </div>
                   </div>`;
-              }).join('')}
+      }).join('')}
             </div>
           </div>
         </div>
@@ -3817,11 +4052,12 @@
 
     function renderMeetingsView() {
       const sorted = getSortedMembers();
+      const admin = isAdmin();
       return `
         <div class="space-y-4">
           ${cloudData.meetings.map((mtg) => {
-            const att = getMeetingAttendanceStats(mtg);
-            return `
+        const att = getMeetingAttendanceStats(mtg);
+        return `
               <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/60 space-y-3">
                 <div class="flex flex-wrap justify-between items-start gap-2">
                   <div>
@@ -3831,25 +4067,41 @@
                       <span class="text-slate-400 font-mono">${escapeHTML(mtg.scheduledDate)} • ${escapeHTML(mtg.scheduledTime)}</span>
                     </div>
                     <h4 class="text-sm font-extrabold text-white">${escapeHTML(mtg.title)}</h4>
-                    <p class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>${escapeHTML(mtg.venue)}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-indigo-400"></i><strong>Where held:</strong> ${escapeHTML(mtg.venue)}</p>
                   </div>
+                  ${admin ? `
                   <div class="flex gap-1.5">
                     <button type="button" onclick="toggleMeetingStatus('${mtg.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200">${mtg.status === 'Upcoming' ? 'Complete' : 'Reopen'}</button>
-                    <button type="button" onclick="openMeetingModal('${mtg.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600/30 text-indigo-300 text-[11px] font-bold">Edit</button>
+                    <button type="button" onclick="openMeetingModal('${mtg.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600/30 text-indigo-300 text-[11px] font-bold">Edit / Record Minutes</button>
+                  </div>` : ''}
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                  <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                    <p class="text-[10px] font-bold uppercase text-cyan-400 mb-1">Agenda</p>
+                    <p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.agenda || 'No agenda recorded.')}</p>
+                  </div>
+                  <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                    <p class="text-[10px] font-bold uppercase text-emerald-400 mb-1">Previous Minutes Progress Remarks</p>
+                    <p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.prevMinutesRemarks || 'No remarks recorded yet.')}</p>
+                  </div>
+                  <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+                    <p class="text-[10px] font-bold uppercase text-indigo-400 mb-1">Meeting Minutes (Full Details)</p>
+                    <p class="text-slate-300 whitespace-pre-line">${escapeHTML(mtg.minutes || 'Minutes pending.')}</p>
                   </div>
                 </div>
                 <div>
                   <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-400">Attendance (${att.present}/${att.total})</span><strong class="text-indigo-300">${att.pct}%</strong></div>
                   <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-3"><div class="h-full bg-indigo-500" style="width:${att.pct}%"></div></div>
+                  ${admin ? `
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     ${sorted.map((m) => {
-                      const checked = (mtg.attendeeIds || []).includes(m.id);
-                      return `<label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border cursor-pointer text-[11px] ${checked ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200' : 'bg-slate-950/60 border-slate-800 text-slate-400'}"><span class="truncate">${escapeHTML(m.fullName)}</span><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMeetingAttendance('${mtg.id}','${m.id}')" /></label>`;
-                    }).join('')}
-                  </div>
+          const checked = (mtg.attendeeIds || []).includes(m.id);
+          return `<label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border cursor-pointer text-[11px] ${checked ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200' : 'bg-slate-950/60 border-slate-800 text-slate-400'}"><span class="truncate">${escapeHTML(m.fullName)}</span><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMeetingAttendance('${mtg.id}','${m.id}')" /></label>`;
+        }).join('')}
+                  </div>` : ''}
                 </div>
               </div>`;
-          }).join('')}
+      }).join('')}
         </div>
       `;
     }
@@ -3859,9 +4111,10 @@
       return `
         <div class="space-y-2.5">
           ${sorted.map((m, i) => {
-            const totals = getMemberTotalContributed(m.id);
-            return `
-              <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/60 flex items-center justify-between gap-3">
+        const totals = getMemberTotalContributed(m.id);
+        const suspended = m.status === 'Suspended';
+        return `
+              <div class="p-3.5 rounded-xl bg-slate-900/70 border ${suspended ? 'border-rose-500/40 opacity-85' : 'border-slate-700/60'} flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="flex flex-col items-center">
                     <button type="button" onclick="moveMemberOrder('${m.id}',-1)" ${i === 0 ? 'disabled' : ''} class="text-slate-400 hover:text-white disabled:opacity-20 text-[9px]"><i class="fa-solid fa-chevron-up"></i></button>
@@ -3869,24 +4122,54 @@
                     <button type="button" onclick="moveMemberOrder('${m.id}',1)" ${i === sorted.length - 1 ? 'disabled' : ''} class="text-slate-400 hover:text-white disabled:opacity-20 text-[9px]"><i class="fa-solid fa-chevron-down"></i></button>
                   </div>
                   <div class="min-w-0">
-                    <button type="button" onclick="focus3DNode('member_${m.id}')" class="font-bold text-sm text-white hover:text-cyan-300 truncate block">${escapeHTML(m.fullName)}</button>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="focus3DNode('member_${m.id}')" class="font-bold text-sm text-white hover:text-cyan-300 truncate block">${escapeHTML(m.fullName)}</button>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${suspended ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">${suspended ? 'Suspended' : 'Active'}</span>
+                    </div>
                     <p class="text-[11px] text-slate-400">${escapeHTML(m.role)} • ${escapeHTML(m.phone)} • Total <strong class="text-emerald-400">${formatKES(totals.total)}</strong></p>
                   </div>
                 </div>
                 <div class="flex gap-1.5 shrink-0">
+                  <button type="button" onclick="toggleMemberStatus('${m.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${suspended ? 'bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30'}">${suspended ? 'Activate' : 'Suspend'}</button>
                   <button type="button" onclick="openMemberModal('${m.id}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Edit</button>
-                  <button type="button" onclick="deleteMember('${m.id}')" class="px-2.5 py-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                  <button type="button" onclick="deleteMember('${m.id}')" class="px-2.5 py-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 text-xs" title="Delete Member"><i class="fa-solid fa-trash-can"></i></button>
                 </div>
               </div>`;
-          }).join('')}
+      }).join('')}
         </div>
       `;
     }
 
+    async function toggleMemberStatus(id) {
+      if (!isAdmin()) return showToast('Admin only.', 'error');
+      const m = getMemberById(id);
+      if (!m) return;
+      m.status = m.status === 'Suspended' ? 'Active' : 'Suspended';
+      logActivity('Members', `${m.fullName} marked as ${m.status}`);
+      await pushToCloud(`${m.fullName} is now ${m.status}.`);
+      renderApp();
+    }
+
     function renderEsmsView() {
+      const admin = isAdmin();
+      const list = admin
+        ? cloudData.esmsOutbox
+        : cloudData.esmsOutbox.filter((s) => s.recipientName === currentSession?.name || s.phone === currentSession?.phone);
       return `
         <div class="space-y-3">
-          ${cloudData.esmsOutbox.length ? cloudData.esmsOutbox.map((s) => `
+          ${admin ? `
+          <div class="p-4 rounded-xl bg-gradient-to-r from-cyan-950/60 to-emerald-950/60 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs">
+              <p class="font-extrabold text-white"><i class="fa-solid fa-building-columns text-emerald-400 mr-1.5"></i>Equity Bank Paybill: <span class="font-mono text-emerald-300">${escapeHTML(cloudData.meta.equityPaybill || '247247')}</span> • Acc: <span class="font-mono text-cyan-300">${escapeHTML(cloudData.meta.equityAccount || '012018493021')}</span></p>
+              <p class="text-slate-400 mt-0.5">Trigger a customized Bulk eSMS update to all active members or choose specific members.</p>
+            </div>
+            <button type="button" onclick="openBulkSmsModal()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-bullhorn"></i><span>Send Bulk eSMS</span></button>
+          </div>` : `
+          <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs">
+            <p class="font-extrabold text-emerald-300"><i class="fa-solid fa-building-columns mr-1.5"></i>Pay via Equity Bank Paybill</p>
+            <p class="text-slate-200 mt-1">Paybill: <strong class="font-mono text-white">${escapeHTML(cloudData.meta.equityPaybill || '247247')}</strong> • Account No: <strong class="font-mono text-white">${escapeHTML(cloudData.meta.equityAccount || '012018493021')}</strong> (${escapeHTML(cloudData.meta.equityAccountName || 'Baraka Umoja Chama')})</p>
+          </div>`}
+          ${list.length ? list.map((s) => `
             <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/60 space-y-2 text-xs">
               <div class="flex flex-wrap justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -3908,6 +4191,286 @@
       `;
     }
 
+    function renderLoginPortal() {
+      const mode = window.__loginMode || 'admin';
+      const pb = cloudData.meta.equityPaybill || '247247';
+      const acc = cloudData.meta.equityAccount || '012018493021';
+      return `
+        <div class="pointer-events-auto max-w-md mx-auto mt-10 glass-strong rounded-2xl p-6 sm:p-7 border border-cyan-500/30 shadow-2xl animate-fade-up">
+          <div class="text-center mb-5">
+            <div class="w-16 h-16 rounded-2xl overflow-hidden border border-cyan-500/40 mx-auto mb-3 shadow-lg bg-slate-900">
+              <img src="chama-logo.jpg" alt="Chama Logo" class="w-full h-full object-cover object-top" />
+            </div>
+            <h3 class="text-lg font-extrabold text-white">${escapeHTML(cloudData.meta.chamaName)}</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Sign in to access your Chama workspace</p>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-800 mb-4 text-xs font-bold">
+            <button type="button" onclick="window.__loginMode='admin';renderApp()" class="py-2 rounded-lg transition ${mode === 'admin' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-user-shield mr-1"></i>Admin</button>
+            <button type="button" onclick="window.__loginMode='member';renderApp()" class="py-2 rounded-lg transition ${mode === 'member' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-user mr-1"></i>Member / Staff</button>
+          </div>
+          <form onsubmit="submitLogin(event,'${mode}')" class="space-y-3 text-xs">
+            <label class="block">
+              <span class="text-[10px] font-bold uppercase text-slate-400">${mode === 'admin' ? 'Admin Email' : 'Registered Phone Number'}</span>
+              <input id="loginIdentifier" required value="${mode === 'admin' ? 'admin002@gmail.com' : '0712 345 678'}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+            </label>
+            <label class="block">
+              <span class="text-[10px] font-bold uppercase text-slate-400">${mode === 'admin' ? 'Admin Password' : 'Member PIN'}</span>
+              <input id="loginSecret" type="password" required value="${mode === 'admin' ? 'admin123' : '1234'}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+            </label>
+            <button type="submit" class="w-full py-2.5 rounded-xl ${mode === 'admin' ? 'bg-cyan-600 hover:bg-cyan-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-white font-bold transition shadow-lg">
+              Sign In as ${mode === 'admin' ? 'Admin' : 'Member / Staff'}
+            </button>
+          </form>
+          <div class="mt-4 p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-400">
+            <p><strong class="text-slate-200">Equity Paybill:</strong> <span class="font-mono text-emerald-300">${escapeHTML(pb)}</span> • Acc: <span class="font-mono text-cyan-300">${escapeHTML(acc)}</span></p>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitLogin(e, mode) {
+      e.preventDefault();
+      const id = document.getElementById('loginIdentifier').value.trim();
+      const secret = document.getElementById('loginSecret').value.trim();
+      if (mode === 'admin') {
+        const expectedEmail = (cloudData.meta.adminEmail || 'admin002@gmail.com').toLowerCase();
+        const expectedPin = cloudData.meta.adminPin || 'admin123';
+        if (id.toLowerCase() === expectedEmail && secret === expectedPin) {
+          currentSession = { role: 'admin', name: 'Admin002', email: expectedEmail };
+          saveSession(currentSession);
+          uiState.activeTab = 'command3d';
+          showToast('Welcome back, Admin.');
+          renderApp();
+        } else {
+          showToast('Invalid Admin credentials.', 'error');
+        }
+        return;
+      }
+      const norm = id.replace(/\s+/g, '');
+      const member = cloudData.members.find((m) => m.phone.replace(/\s+/g, '') === norm || to254(m.phone) === to254(id));
+      if (!member) return showToast('Member phone not found.', 'error');
+      if (member.status === 'Suspended') return showToast('Account suspended. Contact Chama Admin.', 'error');
+      if (secret !== (member.pin || '1234')) return showToast('Incorrect Member PIN.', 'error');
+      currentSession = { role: 'member', memberId: member.id, name: member.fullName, phone: member.phone };
+      saveSession(currentSession);
+      uiState.activeTab = 'command3d';
+      showToast(`Welcome, ${member.fullName}.`);
+      renderApp();
+    }
+
+    function openBulkSmsModal() {
+      if (!isAdmin()) return showToast('Only Admin can send Bulk eSMS.', 'error');
+      const members = getSortedMembers();
+      const pb = cloudData.meta.equityPaybill || '247247';
+      const acc = cloudData.meta.equityAccount || '012018493021';
+      openModal('Trigger Custom Bulk eSMS Update', `
+        <form onsubmit="submitBulkSms(event)" class="space-y-3 text-xs">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Quick Templates</span>
+            <div class="flex flex-wrap gap-1.5 mt-1">
+              <button type="button" onclick="document.getElementById('bulkSmsMsg').value='Reminder: Please pay your monthly contribution of KES ${cloudData.cycle.monthlyAmount} via Equity Bank Paybill ${pb}, Account ${acc}. Thank you!'" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">Paybill Reminder</button>
+              <button type="button" onclick="document.getElementById('bulkSmsMsg').value='Chama Meeting Update: Please attend our upcoming meeting on time. Agenda & previous minutes remarks are posted in the portal.'" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">Meeting Update</button>
+              <button type="button" onclick="document.getElementById('bulkSmsMsg').value='General Update from Baraka Umoja Chama: '" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-[11px] font-bold">General Notice</button>
+            </div>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Recipients</span>
+            <div class="flex items-center gap-3 mt-1 mb-2">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="bulkTarget" value="all" checked onchange="document.getElementById('bulkMemberList').classList.add('hidden')" /> <span>All Active Members</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="bulkTarget" value="selected" onchange="document.getElementById('bulkMemberList').classList.remove('hidden')" /> <span>Choose Specific Members</span></label>
+            </div>
+            <div id="bulkMemberList" class="hidden grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto scroll-thin p-2 rounded-xl bg-slate-950/70 border border-slate-800">
+              ${members.map((m) => `<label class="flex items-center gap-2 text-[11px] cursor-pointer"><input type="checkbox" class="bulk-mem-cb" value="${m.id}" ${m.status === 'Suspended' ? 'disabled' : ''} /> <span class="${m.status === 'Suspended' ? 'text-rose-400 line-through' : 'text-slate-200'} truncate">${escapeHTML(m.fullName)}</span></label>`).join('')}
+            </div>
+          </div>
+          <label class="block">
+            <span class="text-[10px] font-bold uppercase text-slate-400">Custom Message</span>
+            <textarea id="bulkSmsMsg" rows="4" required placeholder="Type your custom update message to members..." class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"></textarea>
+          </label>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Send Bulk eSMS</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function submitBulkSms(e) {
+      e.preventDefault();
+      const target = document.querySelector('input[name="bulkTarget"]:checked')?.value || 'all';
+      const customMsg = document.getElementById('bulkSmsMsg').value.trim();
+      let recipients = [];
+      if (target === 'all') {
+        recipients = cloudData.members.filter((m) => m.status !== 'Suspended');
+      } else {
+        const ids = Array.from(document.querySelectorAll('.bulk-mem-cb:checked')).map((el) => el.value);
+        recipients = cloudData.members.filter((m) => ids.includes(m.id));
+      }
+      if (!recipients.length) return showToast('Select at least one member.', 'error');
+      const senderId = cloudData.integrations?.esms?.senderId || 'ELATIA_L2';
+      const sentAt = nowStamp().slice(0, 16);
+      recipients.forEach((m) => {
+        cloudData.esmsOutbox.unshift({
+          id: 'sms_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+          recipientName: m.fullName,
+          phone: m.phone,
+          context: 'Bulk eSMS Update',
+          amountPaid: 0,
+          balanceDue: 0,
+          mpesaRef: 'BULK-' + randHex(4),
+          sentAt,
+          status: 'Queued -> Bulk Sent (DLR 200)',
+          dlrCode: 'Success',
+          message: `${senderId}: Dear ${m.fullName}, ${customMsg}`,
+        });
+      });
+      if (window.chamaScene) window.chamaScene.fireBeam('vault', 'gw_esms', 0x06b6d4);
+      logActivity('eSMS', `Bulk eSMS sent to ${recipients.length} member(s).`);
+      closeModal();
+      await pushToCloud(`Bulk eSMS dispatched to ${recipients.length} member(s)!`);
+      renderApp();
+    }
+
+    function renderLoginPortal() {
+      const mode = window.__loginMode || 'admin';
+      const pb = cloudData.meta.equityPaybill || '247247';
+      const acc = cloudData.meta.equityAccount || '012018493021';
+      return `
+        <div class="pointer-events-auto max-w-md mx-auto mt-10 glass-strong rounded-2xl p-6 sm:p-7 border border-cyan-500/30 shadow-2xl animate-fade-up">
+          <div class="text-center mb-5">
+            <div class="w-16 h-16 rounded-2xl overflow-hidden border border-cyan-500/40 mx-auto mb-3 shadow-lg bg-slate-900">
+              <img src="chama-logo.jpg" alt="Chama Logo" class="w-full h-full object-cover object-top" />
+            </div>
+            <h3 class="text-lg font-extrabold text-white">${escapeHTML(cloudData.meta.chamaName)}</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Sign in to access your Chama workspace</p>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-slate-800 mb-4 text-xs font-bold">
+            <button type="button" onclick="window.__loginMode='admin';renderApp()" class="py-2 rounded-lg transition ${mode === 'admin' ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-user-shield mr-1"></i>Admin</button>
+            <button type="button" onclick="window.__loginMode='member';renderApp()" class="py-2 rounded-lg transition ${mode === 'member' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-user mr-1"></i>Member / Staff</button>
+          </div>
+          <form onsubmit="submitLogin(event,'${mode}')" class="space-y-3 text-xs">
+            <label class="block">
+              <span class="text-[10px] font-bold uppercase text-slate-400">${mode === 'admin' ? 'Admin Email' : 'Registered Phone Number'}</span>
+              <input id="loginIdentifier" required value="${mode === 'admin' ? 'admin002@gmail.com' : '0712 345 678'}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+            </label>
+            <label class="block">
+              <span class="text-[10px] font-bold uppercase text-slate-400">${mode === 'admin' ? 'Admin Password' : 'Member PIN'}</span>
+              <input id="loginSecret" type="password" required value="${mode === 'admin' ? 'admin123' : '1234'}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-cyan-500" />
+            </label>
+            <button type="submit" class="w-full py-2.5 rounded-xl ${mode === 'admin' ? 'bg-cyan-600 hover:bg-cyan-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-white font-bold transition shadow-lg">
+              Sign In as ${mode === 'admin' ? 'Admin' : 'Member / Staff'}
+            </button>
+          </form>
+          <div class="mt-4 p-3 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-400">
+            <p><strong class="text-slate-200">Equity Paybill:</strong> <span class="font-mono text-emerald-300">${escapeHTML(pb)}</span> • Acc: <span class="font-mono text-cyan-300">${escapeHTML(acc)}</span></p>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitLogin(e, mode) {
+      e.preventDefault();
+      const id = document.getElementById('loginIdentifier').value.trim();
+      const secret = document.getElementById('loginSecret').value.trim();
+      if (mode === 'admin') {
+        const expectedEmail = (cloudData.meta.adminEmail || 'admin002@gmail.com').toLowerCase();
+        const expectedPin = cloudData.meta.adminPin || 'admin123';
+        if (id.toLowerCase() === expectedEmail && secret === expectedPin) {
+          currentSession = { role: 'admin', name: 'Admin002', email: expectedEmail };
+          saveSession(currentSession);
+          uiState.activeTab = 'command3d';
+          showToast('Welcome back, Admin.');
+          renderApp();
+        } else {
+          showToast('Invalid Admin credentials.', 'error');
+        }
+        return;
+      }
+      const norm = id.replace(/\s+/g, '');
+      const member = cloudData.members.find((m) => m.phone.replace(/\s+/g, '') === norm || to254(m.phone) === to254(id));
+      if (!member) return showToast('Member phone not found.', 'error');
+      if (member.status === 'Suspended') return showToast('Account suspended. Contact Chama Admin.', 'error');
+      if (secret !== (member.pin || '1234')) return showToast('Incorrect Member PIN.', 'error');
+      currentSession = { role: 'member', memberId: member.id, name: member.fullName, phone: member.phone };
+      saveSession(currentSession);
+      uiState.activeTab = 'command3d';
+      showToast(`Welcome, ${member.fullName}.`);
+      renderApp();
+    }
+
+    function openBulkSmsModal() {
+      if (!isAdmin()) return showToast('Only Admin can send Bulk eSMS.', 'error');
+      const members = getSortedMembers();
+      const pb = cloudData.meta.equityPaybill || '247247';
+      const acc = cloudData.meta.equityAccount || '012018493021';
+      openModal('Trigger Custom Bulk eSMS Update', `
+        <form onsubmit="submitBulkSms(event)" class="space-y-3 text-xs">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Quick Templates</span>
+            <div class="flex flex-wrap gap-1.5 mt-1">
+              <button type="button" onclick="document.getElementById('bulkSmsMsg').value='Reminder: Please pay your monthly contribution of KES ${cloudData.cycle.monthlyAmount} via Equity Bank Paybill ${pb}, Account ${acc}. Thank you!'" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">Paybill Reminder</button>
+              <button type="button" onclick="document.getElementById('bulkSmsMsg').value='Chama Meeting Update: Please attend our upcoming meeting on time. Agenda & previous minutes remarks are posted in the portal.'" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">Meeting Update</button>
+              <button type="button" onclick="document.getElementById('bulkSmsMsg').value='General Update from Baraka Umoja Chama: '" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-[11px] font-bold">General Notice</button>
+            </div>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400">Recipients</span>
+            <div class="flex items-center gap-3 mt-1 mb-2">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="bulkTarget" value="all" checked onchange="document.getElementById('bulkMemberList').classList.add('hidden')" /> <span>All Active Members</span></label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="bulkTarget" value="selected" onchange="document.getElementById('bulkMemberList').classList.remove('hidden')" /> <span>Choose Specific Members</span></label>
+            </div>
+            <div id="bulkMemberList" class="hidden grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto scroll-thin p-2 rounded-xl bg-slate-950/70 border border-slate-800">
+              ${members.map((m) => `<label class="flex items-center gap-2 text-[11px] cursor-pointer"><input type="checkbox" class="bulk-mem-cb" value="${m.id}" ${m.status === 'Suspended' ? 'disabled' : ''} /> <span class="${m.status === 'Suspended' ? 'text-rose-400 line-through' : 'text-slate-200'} truncate">${escapeHTML(m.fullName)}</span></label>`).join('')}
+            </div>
+          </div>
+          <label class="block">
+            <span class="text-[10px] font-bold uppercase text-slate-400">Custom Message</span>
+            <textarea id="bulkSmsMsg" rows="4" required placeholder="Type your custom update message to members..." class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"></textarea>
+          </label>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold"><i class="fa-solid fa-paper-plane mr-1"></i>Send Bulk eSMS</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function submitBulkSms(e) {
+      e.preventDefault();
+      const target = document.querySelector('input[name="bulkTarget"]:checked')?.value || 'all';
+      const customMsg = document.getElementById('bulkSmsMsg').value.trim();
+      let recipients = [];
+      if (target === 'all') {
+        recipients = cloudData.members.filter((m) => m.status !== 'Suspended');
+      } else {
+        const ids = Array.from(document.querySelectorAll('.bulk-mem-cb:checked')).map((el) => el.value);
+        recipients = cloudData.members.filter((m) => ids.includes(m.id));
+      }
+      if (!recipients.length) return showToast('Select at least one member.', 'error');
+      const senderId = cloudData.integrations?.esms?.senderId || 'BARAKA_CHAMA';
+      const sentAt = nowStamp().slice(0, 16);
+      recipients.forEach((m) => {
+        cloudData.esmsOutbox.unshift({
+          id: 'sms_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+          recipientName: m.fullName,
+          phone: m.phone,
+          context: 'Bulk eSMS Update',
+          amountPaid: 0,
+          balanceDue: 0,
+          mpesaRef: 'BULK-' + randHex(4),
+          sentAt,
+          status: 'Queued -> Bulk Sent (DLR 200)',
+          dlrCode: 'Success',
+          message: `${senderId}: Dear ${m.fullName}, ${customMsg}`,
+        });
+      });
+      if (window.chamaScene) window.chamaScene.fireBeam('vault', 'gw_esms', 0x06b6d4);
+      logActivity('eSMS', `Bulk eSMS sent to ${recipients.length} member(s).`);
+      closeModal();
+      await pushToCloud(`Bulk eSMS dispatched to ${recipients.length} member(s)!`);
+      renderApp();
+    }
+
     function renderPermissionsView() {
       const items = [
         { key: 'recordPayments', title: 'Record Payments', desc: 'Log monthly & function contributions.' },
@@ -3924,13 +4487,13 @@
       return `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           ${items.map((p) => {
-            const on = Boolean(cloudData.permissions[p.key]);
-            return `
+        const on = Boolean(cloudData.permissions[p.key]);
+        return `
               <div class="p-4 rounded-xl border flex items-center justify-between gap-3 ${on ? 'bg-slate-900/70 border-slate-700/60' : 'bg-rose-950/25 border-rose-500/35'}">
                 <div><p class="text-xs font-extrabold text-white">${p.title}</p><p class="text-[11px] text-slate-400 mt-0.5">${p.desc}</p></div>
                 <button type="button" onclick="cloudData.permissions['${p.key}']=!cloudData.permissions['${p.key}'];pushToCloud('Permission updated');renderApp()" class="px-3 py-1.5 rounded-lg text-[11px] font-bold shrink-0 ${on ? 'bg-emerald-600 text-white' : 'bg-rose-500/25 text-rose-300 border border-rose-500/40'}">${on ? 'Allowed' : 'Locked'}</button>
               </div>`;
-          }).join('')}
+      }).join('')}
         </div>
       `;
     }
@@ -4325,9 +4888,10 @@ module.exports = app;`;
     }
 
     function openMeetingModal(id = null) {
+      if (!isAdmin()) return showToast('Only Admin can record/edit meetings.', 'error');
       if (!hasPermission('manageMeetings', 'manage meetings')) return;
       const m = id ? cloudData.meetings.find((x) => x.id === id) : null;
-      openModal(m ? 'Edit Meeting' : 'Schedule Meeting', `
+      openModal(m ? 'Edit Meeting & Record Minutes' : 'Schedule Meeting', `
         <form onsubmit="submitMeetingForm(event,${m ? `'${m.id}'` : 'null'})" class="space-y-3 text-xs">
           <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Title</span><input id="mtgTitle" required value="${m ? escapeHTML(m.title) : ''}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
           <div class="grid grid-cols-3 gap-2">
@@ -4335,9 +4899,11 @@ module.exports = app;`;
             <label><span class="text-[10px] font-bold uppercase text-slate-400">Date</span><input id="mtgDate" type="date" required value="${m ? m.scheduledDate : todayISO()}" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
             <label><span class="text-[10px] font-bold uppercase text-slate-400">Time</span><input id="mtgTime" type="time" required value="${m ? m.scheduledTime : '14:00'}" class="mt-1 w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
           </div>
-          <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Venue / Link</span><input id="mtgVenue" required value="${m ? escapeHTML(m.venue) : ''}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
+          <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Where Held (Venue / Link)</span><input id="mtgVenue" required value="${m ? escapeHTML(m.venue) : ''}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" /></label>
           <label class="block"><span class="text-[10px] font-bold uppercase text-slate-400">Agenda</span><textarea id="mtgAgenda" rows="2" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.agenda) : ''}</textarea></label>
-          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">Cancel</button><button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold">Save</button></div>
+          <label class="block"><span class="text-[10px] font-bold uppercase text-emerald-400">Remarks on Previous Minutes Progress</span><textarea id="mtgPrevRemarks" rows="2" placeholder="Follow-up status on action items from the last meeting..." class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.prevMinutesRemarks || '') : ''}</textarea></label>
+          <label class="block"><span class="text-[10px] font-bold uppercase text-indigo-400">Meeting Minutes (All Details)</span><textarea id="mtgMinutes" rows="4" placeholder="Record full deliberations, resolutions, amounts & signatories..." class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">${m ? escapeHTML(m.minutes || '') : ''}</textarea></label>
+          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">Cancel</button><button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold">Save Minutes</button></div>
         </form>
       `);
     }
@@ -4348,6 +4914,8 @@ module.exports = app;`;
         title: document.getElementById('mtgTitle').value.trim(), meetingType: document.getElementById('mtgType').value,
         scheduledDate: document.getElementById('mtgDate').value, scheduledTime: document.getElementById('mtgTime').value,
         venue: document.getElementById('mtgVenue').value.trim(), agenda: document.getElementById('mtgAgenda').value.trim(),
+        prevMinutesRemarks: document.getElementById('mtgPrevRemarks').value.trim(),
+        minutes: document.getElementById('mtgMinutes').value.trim(),
       };
       if (id) {
         const idx = cloudData.meetings.findIndex((x) => x.id === id);
@@ -4356,7 +4924,7 @@ module.exports = app;`;
         cloudData.meetings.unshift({ id: 'mtg_' + Date.now(), ...payload, status: 'Upcoming', attendeeIds: [] });
       }
       closeModal();
-      await pushToCloud('Meeting saved.');
+      await pushToCloud('Meeting & minutes saved.');
       renderApp();
     }
 
@@ -4601,4 +5169,5 @@ module.exports = app;`;
     });
   </script>
 </body>
+
 </html>
